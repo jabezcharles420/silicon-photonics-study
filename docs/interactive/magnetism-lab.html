@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetism from hairs: an interactive lab</title>
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --ink:#1d1d1b; --muted:#5f5e5a; --line:#e3e1da; --soft:#f1efe8;
+  --accent:#2f6fe4; --accent-soft:#e6f0fd; --warn:#e8710a;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#161615; --card:#1f1f1e; --ink:#ecebe7; --muted:#a3a19a; --line:#34332f; --soft:#2a2a28; --accent:#6ea2f5; --accent-soft:#1f2c42; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 10px;max-width:980px;margin:0 auto}
+header h1{font-size:22px;font-weight:600;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .rail{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:980px;margin:0 auto;scrollbar-width:thin}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:980px;margin:0 auto;padding:14px 16px 60px}
+section.ch{display:none}
+section.ch.on{display:block}
+h2{font-size:20px;font-weight:600;margin:6px 0 6px}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+.lead{font-size:16px;margin:0 0 12px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0}
+.stage canvas{display:block;width:100%;touch-action:pan-y}
+#cv2,#cv9{touch-action:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:8px;font-size:14px;cursor:pointer}
+.slider{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.slider input{width:150px}
+.slider b{color:var(--ink);font-weight:600;min-width:44px;display:inline-block}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.ro{background:var(--soft);border-radius:8px;padding:8px 10px}
+.ro span{display:block;font-size:13px;color:var(--muted)}
+.ro b{font-size:17px;font-weight:600}
+.say{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.notice{margin:6px 0 0;padding-left:20px}
+.notice li{margin:3px 0}
+.real{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.pager .btn{padding:8px 14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:12px 0}
+details summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin:6px 0}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Magnetism from hairs: an interactive lab</h1>
+  <p>Everything from the last two weeks, built on your hairs picture: curl, pushes, squish, kinks, wires, magnets and energy. Every animation exaggerates speeds so you can see them; real numbers are at the bottom of each chapter.</p>
+</header>
+<nav><div class="rail" id="rail"></div></nav>
+<main id="main">
+
+<!-- ============ 0. RULES ============ -->
+<section class="ch" data-title="0 · The rules">
+  <h2>0. The five rules everything here uses</h2>
+  <p class="lead">Every chapter is built from these rules and nothing else. When something seems mysterious later, come back here and find which rule is doing the work.</p>
+  <table>
+    <tr><th>Rule</th><th>In your hairs picture</th></tr>
+    <tr><td><b>1. Hairs push</b></td><td>A charged particle (electron or proton) has a fixed number of hairs. Where another particle's hairs are crowded, they push it hard. Like charges push apart; unlike charges pull together. A particle is never pushed by its own hairs.</td></tr>
+    <tr><td><b>2. Pushes add like arrows</b></td><td>Hairs never join or touch. At any spot, the pushes from all particles simply add up as arrows. Near a whole atom, the proton's pull and the electron's push almost exactly balance.</td></tr>
+    <tr><td><b>3. Moving things squish</b></td><td>Anything moving looks shorter along its motion, never sideways. One particle: its hairs crowd to the sides (the pancake). A row of particles: the gaps shrink.</td></tr>
+    <tr><td><b>4. Each particle uses its own point of view</b></td><td>From its own point of view, every particle is the still one and everything else moves past it. It is pushed by the hairs as they are arranged from there.</td></tr>
+    <tr><td><b>5. A change of speed makes a kink</b></td><td>Speeding up, slowing down or turning bends the hairs. The bend flies outward at the speed of light. That flying bend is light.</td></tr>
+  </table>
+  <h3>Words used</h3>
+  <ul class="notice">
+    <li><b>Push</b> = force: anything that changes how something moves.</li>
+    <li><b>Velocity</b> = speed plus direction. <b>Acceleration</b> = any change of velocity, including only turning.</li>
+    <li><b>Drift</b> = the slow average march of a wire's electrons when a battery is connected.</li>
+    <li><b>Magnetism</b> = the part of a push that only exists because things are moving. In this lab it always comes from rules 1 to 4; nothing new is added.</li>
+    <li><b>Energy</b> = the ability to push something through a distance, or to heat it. It is never created or destroyed, only moved around.</li>
+  </ul>
+  <div class="say">How to use this page: work through the chapters in order. Each one has a picture you can play with, a short "what to notice" list, and the real-world numbers.</div>
+</section>
+
+<!-- ============ 1. CURL ============ -->
+<section class="ch" data-title="1 · Curl & divergence">
+  <h2>1. Curl and divergence, with a tiny cross</h2>
+  <p class="lead">Put a tiny + made of two arms in a flow. <b>Curl</b> = how fast the flow turns arm 1 plus how fast it turns arm 2. <b>Divergence</b> = how fast the flow is spreading out from that spot. Neither is about the path the cross travels.</p>
+  <div class="controls"><div class="seg" id="c1-field">
+    <button data-v="record" class="on">Spinning record</button><button data-v="drain">Drain (1/r)</button><button data-v="river">Straight river</button><button data-v="spread">Spreading out</button>
+  </div></div>
+  <div class="stage"><canvas id="cv1"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Red arm being turned</span><b id="c1-ra">0</b></div>
+    <div class="ro"><span>Blue arm being turned</span><b id="c1-rb">0</b></div>
+    <div class="ro"><span>Curl (sum)</span><b id="c1-curl">0</b></div>
+    <div class="ro"><span>Divergence</span><b id="c1-div">0</b></div>
+    <div class="ro"><span>Cross has turned</span><b id="c1-rot">0°</b></div>
+  </div>
+  <div class="say" id="c1-say"></div>
+  <ul class="notice">
+    <li><b>Record:</b> both arms turn the same way, so the cross turns once per lap.</li>
+    <li><b>Drain:</b> the arms are turned opposite ways by equal amounts. The cross circles the hole and still points north: curl 0.</li>
+    <li><b>River:</b> no circling at all, yet one arm keeps getting turned: curl is not zero.</li>
+    <li><b>Spreading out:</b> nothing turns, but every patch of water is moving apart: divergence, no curl.</li>
+  </ul>
+  <p class="real">+ means anticlockwise. Units: the record's lap rate. Formula: curl = ∂v/∂x − ∂u/∂y (first term = the horizontal arm's turning rate, second = the vertical arm's); divergence = ∂u/∂x + ∂v/∂y.</p>
+</section>
+
+<!-- ============ 2. HAIRS ============ -->
+<section class="ch" data-title="2 · Hairs push">
+  <h2>2. Hairs push, and pushes add like arrows</h2>
+  <p class="lead">Drag the small test particle around. The push on it is strongest where the big particle's hairs are crowded. Add an opposite particle next to the first, like an atom, and watch the two pushes almost cancel far away. No hairs join; the arrows just add.</p>
+  <div class="controls">
+    <div class="seg" id="c2-src"><button data-v="1" class="on">Big particle +</button><button data-v="-1">Big particle −</button></div>
+    <div class="seg" id="c2-tst"><button data-v="-1" class="on">Test particle −</button><button data-v="1">Test particle +</button></div>
+    <div class="seg" id="c2-atom"><button data-v="0" class="on">One particle</button><button data-v="1">Make it an atom</button></div>
+  </div>
+  <div class="stage"><canvas id="cv2"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Distance</span><b id="c2-d">0</b></div>
+    <div class="ro"><span>Hair crowding there</span><b id="c2-crowd">0</b></div>
+    <div class="ro"><span>Net push size</span><b id="c2-f">0</b></div>
+  </div>
+  <ul class="notice">
+    <li>Twice as far away, the hairs are spread over a circle twice as big, so the push is 4 times weaker (in 3D).</li>
+    <li>With the atom, each particle's hairs pass straight through the other's. The thin arrows are the two separate pushes; the thick one is their sum.</li>
+  </ul>
+  <p class="real">Real numbers: hydrogen's electron and proton are about 0.05 nm apart, so from a few atoms away the balance is nearly perfect. That's why ordinary objects don't push on each other electrically.</p>
+</section>
+
+<!-- ============ 3. SQUISH ============ -->
+<section class="ch" data-title="3 · Squish">
+  <h2>3. Moving things squish (the pancake)</h2>
+  <p class="lead">Slide the speed up. The moving particle keeps exactly the same hairs, but they crowd toward its sides and thin out in front and behind. A moving row of particles keeps every particle, but the gaps shrink.</p>
+  <div class="controls"><label class="slider">Speed <input id="c3-beta" type="range" min="0" max="0.95" step="0.01" value="0.8"><b id="c3-bv">0.80c</b></label></div>
+  <div class="stage"><canvas id="cv3"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Squish factor γ</span><b id="c3-g">1</b></div>
+    <div class="ro"><span>Sideways push</span><b id="c3-side">×1</b></div>
+    <div class="ro"><span>Front/back push</span><b id="c3-front">×1</b></div>
+    <div class="ro"><span>Gaps in a moving row</span><b id="c3-gap">×1</b></div>
+  </div>
+  <ul class="notice">
+    <li>Count the hairs: the moving particle has the same number. Only the crowding changes.</li>
+    <li>The squish is only along the motion. Sideways sizes never change.</li>
+  </ul>
+  <p class="real">Real numbers: electrons drifting in a wire at 0.07 mm/s are squished by about 1 part in 10²⁶. Invisible, but it matters, because a metre of wire holds about 10²³ electrons.</p>
+</section>
+
+<!-- ============ 4. KINKS ============ -->
+<section class="ch" data-title="4 · Kinks = light">
+  <h2>4. Kinks: only a change of speed makes light</h2>
+  <p class="lead">Each hair is built from news that left the particle and flies outward at light speed. Steady motion sends consistent news, so the hairs stay straight. A change of speed sends new news, and the bend between old and new news is the kink.</p>
+  <div class="controls"><div class="seg" id="c4-mode">
+    <button data-v="still">Still</button><button data-v="steady" class="on">Moving steadily</button><button data-v="shake">Shaking</button><button data-v="stop">Moving, then stops</button>
+  </div></div>
+  <div class="stage"><canvas id="cv4"></canvas></div>
+  <div class="say" id="c4-say"></div>
+  <ul class="notice">
+    <li>Kinks always travel at the speed of light, however the particle moves. Shaking faster makes them closer together (a different colour), not faster.</li>
+    <li>A steady current is "moving steadily": no kinks, no light.</li>
+  </ul>
+  <p class="real">Real numbers: mains electricity at 50 Hz makes kinks 6,000 km apart. A cable is a hopeless antenna for that, so it radiates about a billionth of a watt per metre while delivering thousands of watts.</p>
+</section>
+
+<!-- ============ 5. MECH 1 ============ -->
+<section class="ch" data-title="5 · Moving alongside">
+  <h2>5. Mechanism 1: a particle moving alongside a wire</h2>
+  <p class="lead">Wire A carries a current: fixed protons, drifting electrons, equal numbers. Test electron T sits above it. Switch between your view and T's own view, and count the charges in the dashed window.</p>
+  <div class="controls">
+    <div class="seg" id="c5-mode"><button data-v="still">T still</button><button data-v="with" class="on">T moves with the drift</button><button data-v="against">T moves against it</button></div>
+    <div class="seg" id="c5-view"><button data-v="lab" class="on">Your view</button><button data-v="T">T's view</button></div>
+    <label class="slider">Drift (exaggerated) <input id="c5-u" type="range" min="0.2" max="0.7" step="0.01" value="0.5"><b id="c5-uv">0.50c</b></label>
+  </div>
+  <div class="stage"><canvas id="cv5"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Protons in window</span><b id="c5-np">0</b></div>
+    <div class="ro"><span>Electrons in window</span><b id="c5-ne">0</b></div>
+    <div class="ro"><span>Wire looks</span><b id="c5-look">neutral</b></div>
+    <div class="ro"><span>Push on T</span><b id="c5-push">none</b></div>
+  </div>
+  <div class="say" id="c5-say"></div>
+  <ul class="notice">
+    <li>In your view the rows always balance, yet a moving T still gets pushed. You call that push "magnetic".</li>
+    <li>In T's view the push is ordinary: one row is squished more than the other (rule 3), so the wire is not neutral to T.</li>
+    <li>The rule: of the two rows, the one moving faster relative to T looks more crowded, and wins.</li>
+  </ul>
+  <p class="real">Real numbers: drift ≈ 0.07 mm/s, so the mismatch is about 1 part in 10²³–10²⁶. A metre of 1 mm² copper wire holds about 8.5 × 10²² free electrons, so it still adds up to a push you can measure.</p>
+</section>
+
+<!-- ============ 6. MECH 2 ============ -->
+<section class="ch" data-title="6 · Moving toward">
+  <h2>6. Mechanism 2: a particle moving toward the wire (tilted pancakes)</h2>
+  <p class="lead">This is T's own view while T heads toward the wire: T is still and the whole wire rises toward it. The wire's electrons also drift, so each one moves diagonally, and its pancake sits at 90° to that diagonal. Nothing turns the pancakes; they are born tilted because the motion is diagonal.</p>
+  <div class="controls">
+    <div class="seg" id="c6-dir"><button data-v="toward" class="on">T moves toward the wire</button><button data-v="away">T moves away</button></div>
+    <div class="seg" id="c6-drift"><button data-v="1" class="on">Wire electrons drift →</button><button data-v="-1">Drift ←</button></div>
+    <label class="slider">Drift (exaggerated) <input id="c6-u" type="range" min="0" max="0.6" step="0.01" value="0.45"><b id="c6-uv">0.45c</b></label>
+  </div>
+  <div class="stage"><canvas id="cv6"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Electrons on the left push T</span><b id="c6-l">→</b></div>
+    <div class="ro"><span>Electrons on the right push T</span><b id="c6-r">←</b></div>
+    <div class="ro"><span>Protons (both sides)</span><b id="c6-p">cancel</b></div>
+    <div class="ro"><span>Net push on T</span><b id="c6-net">←</b></div>
+  </div>
+  <div class="say" id="c6-say"></div>
+  <ul class="notice">
+    <li>Set the drift to 0: every pancake lies flat, left and right mirror each other, and the net push is zero.</li>
+    <li>Flip the drift, or make T move away: the tilt reverses, and so does the push. Never chance.</li>
+    <li>The push is calculated by adding up the pancaked hairs of 81 electrons and 81 protons.</li>
+  </ul>
+  <p class="real">Real numbers: from T's view the wire rises at T's speed (say 1,000 km/s) while the drift is 0.07 mm/s, so the real tilt is about a ten-billionth of a radian. Tiny for each pair, but every pair leans the same way.</p>
+</section>
+
+<!-- ============ 7. 90 DEGREES ============ -->
+<section class="ch" data-title="7 · The 90° rule">
+  <h2>7. The push is always at 90°: steering, not speeding</h2>
+  <p class="lead">Put Mechanisms 1 and 2 together: moving along gives a push toward, moving toward gives a push along. Every time, the push is at right angles to the motion. A push at right angles can only turn a particle, never speed it up or slow it down.</p>
+  <div class="controls">
+    <div class="seg" id="c7-view"><button data-v="steps" class="on">Tiny steps</button><button data-v="wire">A free electron near a wire</button></div>
+    <label class="slider" id="c7-nwrap">Steps per lap <input id="c7-n" type="range" min="4" max="60" step="1" value="4"><b id="c7-nv">4</b></label>
+    <button class="btn" id="c7-relaunch" style="display:none">Launch again</button>
+  </div>
+  <div class="stage"><canvas id="cv7"></canvas></div>
+  <div class="say" id="c7-say"></div>
+  <ul class="notice">
+    <li>4 steps is your "staircase". Slide to 60 and the corners melt into a circle. Real motion has infinitely many tiny steps.</li>
+    <li>Near a wire, the push is stronger close to it, so the turning circle is lopsided: tight turns near the wire, wide turns far away. The loops creep along and never touch the wire.</li>
+    <li>This looping is only for a lone electron in empty space. Electrons inside a wire crash into atoms long before they can curve (next chapter).</li>
+  </ul>
+</section>
+
+<!-- ============ 8. INSIDE A WIRE ============ -->
+<section class="ch" data-title="8 · Inside a wire">
+  <h2>8. Inside a wire: zig-zag, crash, drift</h2>
+  <p class="lead">Every metal wire, plugged in or not, has electrons zig-zagging wildly and crashing into the fixed atoms. A battery adds only a slow drift on top. Follow the highlighted electron, and watch the cross mark: the average position of all the electrons.</p>
+  <div class="controls">
+    <div class="seg" id="c8-bat"><button data-v="0">No battery</button><button data-v="1" class="on">Battery connected</button></div>
+    <label class="slider">Drift (exaggerated) <input id="c8-d" type="range" min="0.05" max="1" step="0.05" value="0.4"><b id="c8-dv">0.40</b></label>
+    <button class="btn" id="c8-reset">Reset average</button>
+  </div>
+  <div class="stage"><canvas id="cv8"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Zig-zag speed (shown)</span><b id="c8-z">fast</b></div>
+    <div class="ro"><span>Average drift (shown)</span><b id="c8-avg">0</b></div>
+    <div class="ro"><span>Real ratio</span><b>≈ 2 billion : 1</b></div>
+  </div>
+  <ul class="notice">
+    <li>No battery: the cross mark wanders but goes nowhere. With a battery it creeps steadily along.</li>
+    <li>The atoms (+) tremble in place but never travel. That trembling is the wire's heat.</li>
+    <li>This is the same picture for every wire in the next chapter, so both wires look alike.</li>
+  </ul>
+  <p class="real">Real numbers (copper): zig-zag ≈ 1,600 km/s, a crash every ≈ 40 nm (about 160 atoms), drift ≈ 0.07 mm/s at 1 A in a 1 mm² wire. Here the drift is made millions of times bigger so you can see it.</p>
+</section>
+
+<!-- ============ 9. TWO WIRES ============ -->
+<section class="ch" data-title="9 · Two wires">
+  <h2>9. Two wires: who pushes whom, and which way</h2>
+  <p class="lead">Both wires are the same kind of metal, drawn with the same zig-zag electrons from chapter 8. Wire A (bottom) is always connected to a battery. Choose what wire B is doing.</p>
+  <div class="controls">
+    <div class="seg" id="c9-sc"><button data-v="1" class="on">B unplugged</button><button data-v="2">B current, same way</button><button data-v="3">B current, opposite</button><button data-v="4">Move B by hand</button></div>
+    <button class="btn" id="c9-flip">Flip wire A's current</button>
+  </div>
+  <div class="controls" id="c9-move" style="display:none">
+    <button class="btn" id="c9-down">Push B toward A</button><button class="btn" id="c9-up">Pull B away</button><button class="btn" id="c9-osc">Wiggle it (generator)</button>
+    <span class="slider">or drag wire B</span>
+  </div>
+  <div class="stage"><canvas id="cv9"></canvas></div>
+  <div class="stage"><canvas id="cv9b"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Push on wire B</span><b id="c9-f">0</b></div>
+    <div class="ro"><span>Current in wire B</span><b id="c9-i">none</b></div>
+  </div>
+  <div class="say" id="c9-say"></div>
+  <details><summary>What was wrong in the earlier AI-made version</summary>
+    <ul class="notice">
+      <li>Wire A's electrons marched in a neat row while wire B's zig-zagged. Both are the same metal: both zig-zag, and a battery only adds drift. Fixed: one electron model for every wire.</li>
+      <li>It used "A" and "B" for the wire names, the wire's two ends and the test electron at once. Here: wires A and B, test electron T.</li>
+      <li>Its force readout grew with the squish slider while also claiming the real value of 2 mN/m. Here the real value is fixed and the slider only exaggerates the picture.</li>
+      <li>When wire B was moved by hand, the induced current never pushed back. Real induced currents always resist the motion that made them (Lenz's rule). Added.</li>
+      <li>It showed electrons inside a wire in the same picture as the looping free electron. Inside metal they can't loop; they crash first.</li>
+    </ul>
+  </details>
+  <p class="real">Real numbers: two wires with 10 A each, 1 cm apart, push each other with 2 thousandths of a newton per metre: about the weight of a 0.2 g scrap of paper.</p>
+</section>
+
+<!-- ============ 10. MAGNETS ============ -->
+<section class="ch" data-title="10 · Magnets">
+  <h2>10. Magnets: a loop of edge current</h2>
+  <p class="lead">Each electron in iron acts like a tiny loop of circulating charge. Lined up, neighbouring loops cancel where they touch, leaving one current running around the magnet's edge. So a magnet behaves like a coil, and two magnets push and pull like two wires.</p>
+  <div class="controls"><div class="seg" id="c10-show"><button data-v="0" class="on">Tiny loops</button><button data-v="1">Highlight the cancelling</button></div></div>
+  <div class="stage"><canvas id="cv10"></canvas></div>
+  <div class="controls"><div class="seg" id="c10-pair"><button data-v="ns" class="on">N facing S</button><button data-v="nn">N facing N</button></div></div>
+  <div class="stage"><canvas id="cv10b"></canvas></div>
+  <ul class="notice">
+    <li>N facing S: the facing edges carry current the same way, like two wires with the same drift: they pull together.</li>
+    <li>N facing N: the facing edges carry current in opposite directions: they push apart.</li>
+    <li>Honest limit: why each electron is a tiny loop (spin) and why iron's loops line up are quantum effects. The hairs picture explains how magnets push, not why magnets exist.</li>
+  </ul>
+</section>
+
+<!-- ============ 11. ENERGY ============ -->
+<section class="ch" data-title="11 · Electricity & energy">
+  <h2>11. Electricity and energy: how a lamp gets lit</h2>
+  <p class="lead">Close the switch. Tiny charges spread over the wires' surfaces almost instantly. Their attached hairs push the electrons along inside the wire, and stretch across the gap between the wires. Energy flows through that gap, where the hairs and the current's magnetic circles cross, and dives into the lamp.</p>
+  <div class="controls">
+    <button class="btn" id="c11-sw">Close the switch</button>
+    <div class="seg" id="c11-ac"><button data-v="dc" class="on">Battery (steady)</button><button data-v="ac">Mains (back and forth)</button></div>
+  </div>
+  <div class="stage"><canvas id="cv11"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Signal along the wire</span><b>≈ light speed</b></div>
+    <div class="ro"><span>One electron, 1 metre</span><b>≈ 21 hours (0.26 A)</b></div>
+    <div class="ro"><span>Lamp</span><b id="c11-lamp">off</b></div>
+  </div>
+  <div class="key"><span><i style="background:#d9473f"></i>+ surface charge</span><span><i style="background:#2f6fe4"></i>− surface charge / electrons</span><span><i style="background:#c9781a"></i>attached hairs (wire to wire)</span><span><i style="background:#7a4fd0"></i>magnetic circles ⊗</span><span><i style="background:#0f9d8a"></i>energy flow</span></div>
+  <ul class="notice">
+    <li>The electrons barely move. The lamp still lights at once, because the hair pattern rearranges along the wires at nearly light speed.</li>
+    <li>With mains, the hairs and the circles both flip 100 times a second, together, so the energy still flows toward the lamp. Electrons just jiggle a couple of micrometres.</li>
+    <li>These are attached hairs, not kinks. A working circuit makes almost no light except the lamp's own glow (heat).</li>
+  </ul>
+  <p class="real">Energy = ability to push something through a distance, or heat it, in joules. Power = joules per second (watts). Voltage = joules handed over per unit of charge. At 230 V, a 60 W lamp needs only about 0.26 A.</p>
+</section>
+
+<!-- ============ 12. SUMMARY ============ -->
+<section class="ch" data-title="12 · Summary">
+  <h2>12. Summary, and what's next</h2>
+  <h3>What to remember</h3>
+  <ol class="notice">
+    <li>Curl is the net turning of a tiny cross's two arms; divergence is spreading out. Neither is about the path.</li>
+    <li>Hairs push other particles; pushes add like arrows; hairs never join.</li>
+    <li>Moving things squish along their motion. Speed makes the pancake; a change of speed makes a kink (light).</li>
+    <li>Each particle is pushed by the hairs as arranged from its own point of view. "Magnetism" is the part of that push you can't see in the hairs from your own point of view.</li>
+    <li>Moving along a wire: pushed toward or away. Moving toward it: pushed along it. Always at 90° to the motion.</li>
+    <li>Electrons in wires zig-zag and crash; a battery adds a slow drift. Wires push each other through those drifting electrons.</li>
+    <li>A magnet is a loop of edge current. N–S facing = same-direction currents = attract.</li>
+    <li>Energy reaches a lamp through the attached hairs and magnetic circles in the space beside the wires.</li>
+  </ol>
+  <h3>Common mix-ups, fixed</h3>
+  <table>
+    <tr><th>Mix-up</th><th>Correct picture</th></tr>
+    <tr><td>The push alternates in steps, so the path is a staircase</td><td>The push follows the motion continuously at 90°; the path is a smooth curve</td></tr>
+    <tr><td>B's own pancake pushes it</td><td>Never; only other particles' hairs push B</td></tr>
+    <tr><td>Left and right pushes must cancel</td><td>The drift tilts every pancake the same way, so one side always wins</td></tr>
+    <tr><td>Electrons in wires move in coils</td><td>They zig-zag and crash every 40 nm; coils are only for lone electrons in empty space</td></tr>
+    <tr><td>Electricity is kinks</td><td>A steady current makes no kinks; energy travels through attached hairs</td></tr>
+  </table>
+  <h3>For silicon photonics</h3>
+  <p>You now have a working picture. Photonics itself runs on Maxwell's equations used as rules: divergence and curl (chapter 1) are their language. Next: vector calculus with exercises, then Griffiths, <i>Introduction to Electrodynamics</i> chapters 1, 2, 5, 7 and 9, then waveguides and resonators.</p>
+  <h3>Sources</h3>
+  <ul class="notice">
+    <li><a href="https://physics.weber.edu/schroeder/mrr/mrrnotes.pdf">Daniel Schroeder, "Purcell Simplified" notes</a> (mechanisms 1 and 2, kinks)</li>
+    <li><a href="https://www.feynmanlectures.caltech.edu/II_13.html">Feynman Lectures Vol. II, ch. 13</a> (§13-6: the moving wire) and <a href="https://www.feynmanlectures.caltech.edu/II_27.html">ch. 27</a> (energy flow)</li>
+    <li><a href="http://hyperphysics.phy-astr.gsu.edu/hbase/electric/ohmmic.html">HyperPhysics: electrons in copper</a></li>
+    <li><a href="https://www.reed.edu/physics/faculty/griffiths/Motion.pdf">Griffiths et al.: a charge near a wire</a> (chapter 7's path)</li>
+    <li><a href="https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter">OpenStax: a bar magnet as a coil</a></li>
+    <li><a href="https://www.youtube.com/watch?v=1TKSfAkWWN0">Veritasium × minutephysics: How special relativity makes magnets work</a></li>
+  </ul>
+</section>
+
+<div class="pager"><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+// ---------------------------------------------------------------- basics
+const COL={e:'#2f6fe4',p:'#d9473f',push:'#e8710a',vel:'#0f9d8a',mag:'#7a4fd0',hair:'#c9781a',grey:'#8a8880'};
+let FS=1;let INK='#1d1d1b',MUTED='#5f5e5a',LINE='#e3e1da',CARD='#ffffff';
+function readTheme(){const s=getComputedStyle(document.documentElement);INK=s.getPropertyValue('--ink').trim()||INK;MUTED=s.getPropertyValue('--muted').trim()||MUTED;LINE=s.getPropertyValue('--line').trim()||LINE;CARD=s.getPropertyValue('--card').trim()||CARD;}
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const gammaOf=b=>1/Math.sqrt(1-Math.min(0.9999,b*b));
+const fmt=(x,d=1)=>(Math.abs(x)<0.05/Math.pow(10,d-1)?'0':(x>0?'+':'')+x.toFixed(d));
+
+function setupCanvas(cv,aspect,aspectM){
+  const css=cv.parentElement.clientWidth||600;
+  const mobile=css<620;
+  const W=Math.max(520,Math.min(css,940));
+  FS=mobile?1.3:1;
+  const scale=css/W;
+  const H=Math.round(W*(mobile?(aspectM||aspect):aspect));
+  const dpr=Math.min(window.devicePixelRatio||1,2.5);
+  cv.style.height=(H*scale)+'px';
+  cv.width=Math.round(css*dpr);cv.height=Math.round(H*scale*dpr);
+  const c=cv.getContext('2d');
+  c.setTransform(dpr*scale,0,0,dpr*scale,0,0);
+  return {c,W,H,scale};
+}
+function arrow(c,x1,y1,x2,y2,col,lw=2.5,head=10){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return;
+  const a=Math.atan2(dy,dx),h=Math.min(head,L*0.5);
+  c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=lw;c.lineCap='round';
+  c.beginPath();c.moveTo(x1,y1);c.lineTo(x2-Math.cos(a)*h*0.7,y2-Math.sin(a)*h*0.7);c.stroke();
+  c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));c.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));c.closePath();c.fill();c.restore();
+}
+function charge(c,x,y,r,sign,opt={}){
+  c.save();c.globalAlpha=opt.alpha==null?1:opt.alpha;
+  if(opt.halo){c.beginPath();c.arc(x,y,r+5,0,7);c.fillStyle=sign<0?'rgba(47,111,228,0.18)':'rgba(217,71,63,0.18)';c.fill();}
+  c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=sign<0?COL.e:COL.p;c.fill();
+  if(r>=5){c.strokeStyle='#fff';c.lineWidth=Math.max(1.3,r*0.22);c.lineCap='round';const s=r*0.48;c.beginPath();c.moveTo(x-s,y);c.lineTo(x+s,y);if(sign>0){c.moveTo(x,y-s);c.lineTo(x,y+s);}c.stroke();}
+  c.restore();
+}
+function txt(c,s,x,y,o={}){c.save();c.font=`${o.w||500} ${Math.round((o.size||16)*FS)}px system-ui,-apple-system,sans-serif`;c.fillStyle=o.color||INK;c.textAlign=o.align||'center';c.textBaseline='middle';c.fillText(s,x,y);c.restore();}
+function band(c,x,y,w,h,stroke){c.save();c.fillStyle=LINE;c.globalAlpha=0.55;c.beginPath();c.roundRect(x,y-h/2,w,h,h/2);c.fill();c.globalAlpha=1;c.strokeStyle=stroke||COL.grey;c.lineWidth=1.2;c.stroke();c.restore();}
+function cross(c,x,y,r,col){c.save();c.strokeStyle=col;c.lineWidth=1.4;c.beginPath();c.arc(x,y,r,0,7);c.stroke();const s=r*0.55;c.beginPath();c.moveTo(x-s,y-s);c.lineTo(x+s,y+s);c.moveTo(x+s,y-s);c.lineTo(x-s,y+s);c.stroke();c.restore();}
+function dotOut(c,x,y,r,col){c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=1.4;c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.beginPath();c.arc(x,y,r*0.3,0,7);c.fill();c.restore();}
+// pancake hairs: velocity angle ang (screen), speed beta
+function pancake(c,x,y,ang,beta,n,len,col,alpha=0.85,lw=1.4){
+  const g=gammaOf(beta);c.save();c.strokeStyle=col;c.globalAlpha=alpha;c.lineWidth=lw;
+  const ca=Math.cos(ang),sa=Math.sin(ang);
+  for(let i=0;i<n;i++){const t0=(i+0.5)/n*Math.PI*2;let dx=Math.cos(t0),dy=g*Math.sin(t0);const m=Math.hypot(dx,dy);dx/=m;dy/=m;
+    const X=dx*ca-dy*sa,Y=dx*sa+dy*ca;c.beginPath();c.moveTo(x,y);c.lineTo(x+len*X,y+len*Y);c.stroke();}
+  c.restore();
+}
+// field strength factor of uniformly moving charge (Heaviside)
+function hv(b2,sin2){return (1-b2)/Math.pow(Math.max(1e-6,1-b2*sin2),1.5);}
+
+// segmented controls
+function seg(id,cb){const el=$(id);el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);}));const on=el.querySelector('.on');return on?on.dataset.v:null;}
+function slide(id,outId,cb,fmtf){const el=$(id);const f=()=>{const v=parseFloat(el.value);$(outId).textContent=fmtf?fmtf(v):v;cb(v);};el.addEventListener('input',f);f();}
+
+// ---------------------------------------------------------------- chapters
+const CH=[];
+// 0 rules: no canvas
+CH.push({canvases:[],draw(){}});
+
+// ---------- 1 curl
+(function(){
+  const S={field:'record',ang:0,x:-1.4,sp:{x:0.3*Math.cos(0.6),y:0.3*Math.sin(0.6)},rot:0};
+  const O=0.6,SH=1.2,U0=0.55,K=0.35;
+  const G=(x,y)=>{if(S.field==='record')return[0,-O,O,0];if(S.field==='river')return[0,SH,0,0];if(S.field==='spread')return[K,0,0,K];const r2=x*x+y*y,r4=r2*r2,c=O;return[2*c*x*y/r4,-c*(x*x-y*y)/r4,c*(y*y-x*x)/r4,-2*c*x*y/r4];};
+  const V=(x,y)=>{if(S.field==='record')return[-O*y,O*x];if(S.field==='river')return[U0+SH*y,0];if(S.field==='spread')return[K*x,K*y];const r2=x*x+y*y;return[-O*y/r2,O*x/r2];};
+  const rate=(g,a)=>{const nx=Math.cos(a),ny=Math.sin(a);const gx=g[0]*nx+g[1]*ny,gy=g[2]*nx+g[3]*ny;return nx*gy-ny*gx;};
+  const pos=()=>S.field==='river'?[S.x,0]:S.field==='spread'?[S.sp.x,S.sp.y]:[Math.cos(S.ang),Math.sin(S.ang)];
+  const says={record:'Both arms are turned anticlockwise by the same amount, so the cross turns once per lap. Curl is not zero.',drain:'The two arms are turned opposite ways by equal amounts. The water patch is squashed into a diamond, but the net turning is zero, so the cross keeps pointing north as it circles.',river:'No circling at all, but the top of the vertical arm sits in faster water than its bottom, so that arm keeps getting turned clockwise. Curl is not zero.',spread:'Every bit of water moves away from every other bit, so the cross is carried outward and both arms just get longer. Nothing turns them: divergence yes, curl no.'};
+  const reset=()=>{S.ang=0;S.x=-1.4;S.sp={x:0.3*Math.cos(0.6),y:0.3*Math.sin(0.6)};S.rot=0;$('c1-say').textContent=says[S.field];};
+  seg('c1-field',v=>{S.field=v;reset();});reset();
+  CH.push({canvases:[{id:'cv1',a:0.5,am:0.72}],draw(dt,[v]){
+    const {c,W,H}=v;const sc=Math.min(W/4.4,H/3.1),cx=W/2,cy=H/2;
+    let [x,y]=pos();const g=G(x,y);const rA=rate(g,Math.PI/2+S.rot),rB=rate(g,S.rot);
+    S.rot+=(rA+rB)/2*dt;
+    if(S.field==='river'){S.x+=U0*dt;if(S.x>1.9)S.x=-1.9;}
+    else if(S.field==='spread'){S.sp.x*=Math.exp(K*dt);S.sp.y*=Math.exp(K*dt);if(Math.hypot(S.sp.x,S.sp.y)>1.5){S.sp={x:0.3*Math.cos(0.6),y:0.3*Math.sin(0.6)};}}
+    else S.ang+=O*dt;
+    [x,y]=pos();
+    c.clearRect(0,0,W,H);
+    for(let gx=-2.2;gx<=2.2;gx+=0.4)for(let gy=-1.4;gy<=1.4;gy+=0.4){if(S.field==='drain'&&Math.hypot(gx,gy)<0.3)continue;const [u,w]=V(gx,gy);const sp=Math.hypot(u,w);if(sp<1e-3)continue;const L=Math.min(16,12*sp/O),X=cx+gx*sc,Y=cy-gy*sc;c.globalAlpha=0.35;arrow(c,X,Y,X+u/sp*L,Y-w/sp*L,COL.grey,1.2,6);c.globalAlpha=1;}
+    if(S.field==='record'||S.field==='drain'){c.save();c.setLineDash([5,6]);c.strokeStyle=COL.grey;c.beginPath();c.arc(cx,cy,sc,0,7);c.stroke();c.restore();c.fillStyle=COL.grey;c.beginPath();c.arc(cx,cy,S.field==='drain'?7:3,0,7);c.fill();}
+    const X=cx+x*sc,Y=cy-y*sc,L=30;
+    c.save();c.setLineDash([3,4]);c.strokeStyle=MUTED;c.globalAlpha=0.6;c.beginPath();c.moveTo(X,Y);c.lineTo(X,Y-L-12);c.stroke();c.restore();
+    const a1=Math.PI/2+S.rot,a2=S.rot;c.lineCap='round';c.lineWidth=5;
+    c.strokeStyle=COL.p;c.beginPath();c.moveTo(X-Math.cos(a1)*L,Y+Math.sin(a1)*L);c.lineTo(X+Math.cos(a1)*L,Y-Math.sin(a1)*L);c.stroke();
+    c.strokeStyle=COL.e;c.beginPath();c.moveTo(X-Math.cos(a2)*L,Y+Math.sin(a2)*L);c.lineTo(X+Math.cos(a2)*L,Y-Math.sin(a2)*L);c.stroke();
+    c.fillStyle=COL.p;c.beginPath();c.arc(X+Math.cos(a1)*L,Y-Math.sin(a1)*L,5,0,7);c.fill();
+    txt(c,'north',X+22,Y-L-14,{size:13,color:MUTED});
+    const f=r=>{const s=(r/O);return Math.abs(s)<0.05?'0.0':(s>0?'+':'')+s.toFixed(1);};
+    $('c1-ra').textContent=f(rA);$('c1-rb').textContent=f(rB);$('c1-curl').textContent=f(rA+rB);$('c1-div').textContent=f(g[0]+g[3]);
+    $('c1-rot').textContent=Math.round(S.rot*180/Math.PI)+'°';
+  }});
+})();
+
+// ---------- 2 hairs push
+(function(){
+  const S={src:1,tst:-1,atom:false,T:null,drag:false};
+  seg('c2-src',v=>S.src=+v);seg('c2-tst',v=>S.tst=+v);seg('c2-atom',v=>S.atom=v==='1');
+  const cv=$('cv2');let last=null;
+  const toLocal=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/last.scale,y:(e.clientY-r.top)/last.scale};};
+  cv.addEventListener('pointerdown',e=>{if(!last)return;S.drag=true;cv.setPointerCapture(e.pointerId);S.T=toLocal(e);});
+  cv.addEventListener('pointermove',e=>{if(S.drag)S.T=toLocal(e);});
+  cv.addEventListener('pointerup',()=>S.drag=false);
+  CH.push({canvases:[{id:'cv2',a:0.55,am:0.8}],draw(dt,[v]){
+    last=v;const {c,W,H}=v;c.clearRect(0,0,W,H);
+    const s1={x:W*0.36,y:H*0.5,q:S.src};const srcs=[s1];if(S.atom)srcs.push({x:W*0.36+26,y:H*0.5,q:-S.src});
+    if(!S.T)S.T={x:W*0.7,y:H*0.36};S.T.x=clamp(S.T.x,20,W-20);S.T.y=clamp(S.T.y,20,H-20);
+    const n=24,R=Math.hypot(W,H);
+    srcs.forEach((s,k)=>{c.save();c.strokeStyle=s.q>0?COL.p:COL.e;c.globalAlpha=0.45;c.lineWidth=1.2;for(let i=0;i<n;i++){const a=(i+0.5+k*0.5)/n*Math.PI*2;c.beginPath();c.moveTo(s.x+Math.cos(a)*12,s.y+Math.sin(a)*12);c.lineTo(s.x+Math.cos(a)*R,s.y+Math.sin(a)*R);c.stroke();}c.restore();});
+    let FX=0,FY=0;const parts=[];
+    srcs.forEach(s=>{const dx=S.T.x-s.x,dy=S.T.y-s.y,r=Math.max(18,Math.hypot(dx,dy));const m=2.2e6/(r*r)*s.q*S.tst;const fx=m*dx/r,fy=m*dy/r;FX+=fx;FY+=fy;parts.push([fx,fy]);});
+    const cap=(x,y,mx)=>{const L=Math.hypot(x,y);return L>mx?[x/L*mx,y/L*mx]:[x,y];};
+    if(S.atom)parts.forEach(p=>{const [a,b]=cap(p[0],p[1],150);arrow(c,S.T.x,S.T.y,S.T.x+a,S.T.y+b,COL.push,1.4,7);});
+    const [fx,fy]=cap(FX,FY,170);arrow(c,S.T.x,S.T.y,S.T.x+fx,S.T.y+fy,COL.push,4,12);
+    srcs.forEach(s=>charge(c,s.x,s.y,14,s.q));
+    charge(c,S.T.x,S.T.y,9,S.tst,{halo:true});
+    txt(c,'drag me',S.T.x,S.T.y-24,{size:13,color:MUTED});
+    const d=Math.hypot(S.T.x-s1.x,S.T.y-s1.y);
+    $('c2-d').textContent=Math.round(d)+' px';$('c2-crowd').textContent=(n/(2*Math.PI*d)*100).toFixed(1)+' hairs / 100 px';
+    $('c2-f').textContent=(Math.hypot(FX,FY)/100).toFixed(1);
+  }});
+})();
+
+// ---------- 3 squish
+(function(){
+  const S={b:0.8,t:0};
+  slide('c3-beta','c3-bv',v=>{S.b=v;const g=gammaOf(v);$('c3-g').textContent=g.toFixed(2);$('c3-side').textContent='×'+g.toFixed(2);$('c3-front').textContent='×'+(1-v*v).toFixed(2);$('c3-gap').textContent='×'+(1/g).toFixed(2);},v=>v.toFixed(2)+'c');
+  CH.push({canvases:[{id:'cv3',a:0.6,am:0.9}],draw(dt,[v]){
+    const {c,W,H}=v;c.clearRect(0,0,W,H);S.t+=dt;
+    const y0=H*0.3,L=Math.min(110,H*0.22);
+    pancake(c,W*0.25,y0,0,0,24,L,COL.e,0.8);charge(c,W*0.25,y0,11,-1);
+    txt(c,'still',W*0.25,y0+L+22,{size:15,color:MUTED});
+    pancake(c,W*0.7,y0,0,S.b,24,L,COL.e,0.8);charge(c,W*0.7,y0,11,-1);
+    arrow(c,W*0.7+L+8,y0,W*0.7+L+60,y0,COL.vel,2.5,10);
+    txt(c,'moving → (same 24 hairs)',W*0.7,y0+L+22,{size:15,color:MUTED});
+    const g=gammaOf(S.b),d=44,ry1=H*0.72,ry2=H*0.86;
+    txt(c,'Still row',20,ry1-24,{align:'left',size:14,color:MUTED});
+    for(let x=40;x<W-30;x+=d)charge(c,x,ry1,8,1);
+    txt(c,'Moving row: same particles, gaps ×'+(1/g).toFixed(2),20,ry2-24,{align:'left',size:14,color:MUTED});
+    const dg=d/g,off=(S.t*60)%dg;
+    for(let x=40+off-dg;x<W-30;x+=dg)if(x>30)charge(c,x,ry2,8,1);
+    arrow(c,W-26,ry2+22,W-6,ry2+22,COL.vel,2,7);
+  }});
+})();
+
+// ---------- 4 kinks
+(function(){
+  const S={mode:'steady',t0:0,t:0};const C=110,V=0.45*C,D=0.15;
+  const says={still:'Sitting still: the news never changes, so every hair is straight. No kink, no light.',steady:'Moving steadily: the hairs travel along with the particle and stay straight. No kink, no light, however fast.',shake:'Shaking means the speed keeps changing. Each change sends a kink outward: that outgoing ripple is light.',stop:'Steady motion (straight hairs), then a sudden stop. One kink runs outward and leaves; inside it, the hairs are straight again.'};
+  const X=t=>{if(S.mode==='still')return[0,0];if(S.mode==='steady')return[-140+V*t,0];if(S.mode==='shake')return[0,24*Math.sin(4*t)];const T=2.2,x0=-60;if(t<T)return[x0+V*t,0];if(t<T+D){const s=t-T;return[x0+V*T+V*s-V*s*s/(2*D),0];}return[x0+V*T+V*D/2,0];};
+  seg('c4-mode',v=>{S.mode=v;S.t=0;$('c4-say').textContent=says[v];});$('c4-say').textContent=says[S.mode];
+  CH.push({canvases:[{id:'cv4',a:0.55,am:0.85}],draw(dt,[v]){
+    const {c,W,H}=v;S.t+=dt;const per=S.mode==='steady'?6:S.mode==='stop'?7:1e9;if(S.t>per)S.t=0;
+    c.clearRect(0,0,W,H);const cx=W/2,cy=H/2,Rm=Math.hypot(W,H)/2;
+    c.save();c.strokeStyle=COL.e;c.lineWidth=1.4;c.globalAlpha=0.85;
+    for(let i=0;i<22;i++){const a=i/22*2*Math.PI,ca=Math.cos(a),sa=Math.sin(a);c.beginPath();for(let r=10;r<Rm;r+=3){const p=X(S.t-r/C),xx=cx+p[0]+r*ca,yy=cy-p[1]-r*sa;if(r===10)c.moveTo(xx,yy);else c.lineTo(xx,yy);}c.stroke();}
+    c.restore();const p=X(S.t);charge(c,cx+p[0],cy-p[1],10,-1);
+  }});
+})();
+
+// ---------- 5 mechanism 1
+(function(){
+  const S={mode:'with',view:'lab',u:0.5,t:0};
+  const says=()=>{const m=S.mode,vw=S.view;
+    if(m==='still')return 'T is still, so your view and T\'s view are the same. The proton and electron rows have equal gaps, so their pushes balance. No push at all.';
+    if(m==='with')return vw==='lab'?'Your view: the rows have equal gaps, so you see no reason for a push, yet T is pulled toward the wire. You call this magnetism. Switch to T\'s view to see why.':'T\'s view: the wire\'s electrons move along with T, so to T they are still and their gaps relax. The protons slide backwards past T, so their row squishes. More + than − in the window: the wire looks positive and pulls T in.';
+    return vw==='lab'?'Your view: equal gaps again, yet T is pushed away from the wire. Switch to T\'s view.':'T\'s view: the wire\'s electrons rush past T faster than its protons do, so the electron row squishes more. More − than + in the window: the wire looks negative and pushes T away.';};
+  const upd=()=>$('c5-say').textContent=says();
+  seg('c5-mode',v=>{S.mode=v;upd();});seg('c5-view',v=>{S.view=v;upd();});
+  slide('c5-u','c5-uv',v=>S.u=v,v=>v.toFixed(2)+'c');upd();
+  CH.push({canvases:[{id:'cv5',a:0.52,am:0.8}],draw(dt,[v]){
+    const {c,W,H}=v;S.t+=dt;c.clearRect(0,0,W,H);
+    const d0=46,SP=70,u=S.u,vT=S.mode==='still'?0:S.mode==='with'?u:-u;
+    const wy=H*0.68,ty=H*0.26;
+    const wRel=(u-vT)/(1-u*vT),gpT=d0/gammaOf(vT),geT=d0*gammaOf(u)/gammaOf(wRel);
+    let gp=d0,ge=d0,vp=0,ve=u;
+    if(S.view==='T'){vp=-vT;ve=wRel;gp=gpT;ge=geT;}
+    band(c,10,wy,W-20,54);
+    const win={l:W/2-170,r:W/2+170};
+    c.save();c.setLineDash([5,5]);c.strokeStyle=MUTED;c.strokeRect(win.l,wy-34,win.r-win.l,68);c.restore();
+    let np=0,ne=0;
+    const offp=((S.t*vp*SP)%gp+gp)%gp,offe=((S.t*ve*SP)%ge+ge)%ge;
+    for(let x=offp-gp;x<W+gp;x+=gp){charge(c,x,wy+12,8,1);if(x>=win.l&&x<=win.r)np++;}
+    for(let x=offe-ge;x<W+ge;x+=ge){charge(c,x,wy-12,8,-1);if(x>=win.l&&x<=win.r)ne++;}
+    if(S.view==='lab'||S.mode==='still'){arrow(c,W/2-40,wy+46,W/2+40,wy+46,COL.e,2,8);txt(c,'wire electrons drift',W/2,wy+64,{size:13,color:MUTED});}
+    // T
+    let tx=W/2;if(S.view==='lab'&&vT!==0){const span=W*0.6;tx=W*0.2+(((S.t*vT*SP)%span)+span)%span;}
+    const dens=(1/gpT-1/geT)*d0;// >0 looks positive (to T)
+    const pushDir=Math.abs(dens)<0.01?0:(dens>0?1:-1);// +1 toward wire
+    if(pushDir!==0){const L=Math.min(pushDir>0?wy-ty-70:ty-56,30+Math.abs(dens)*260);arrow(c,tx,ty+pushDir*15,tx,ty+pushDir*(15+L),COL.push,4,12);
+      txt(c,S.view==='lab'?'push you call "magnetic"':'ordinary push from extra '+(pushDir>0?'+':'−'),tx+18,ty+pushDir*(15+L*0.6),{align:'left',size:14,color:COL.push,w:600});}
+    if(S.view==='lab'&&vT!==0)arrow(c,tx+16,ty,tx+16+Math.sign(vT)*50,ty,COL.vel,2.5,9);
+    charge(c,tx,ty,12,-1,{halo:true});txt(c,'T',tx-24,ty,{w:700,size:16});
+    txt(c,S.view==='lab'?'Your view: wire still, its electrons drift':'T\'s view: T is still, the wire slides past',16,24,{align:'left',size:15,w:600});
+    $('c5-np').textContent=np;$('c5-ne').textContent=ne;
+    $('c5-look').textContent=S.view==='lab'||pushDir===0?'neutral':(pushDir>0?'positive':'negative');
+    $('c5-push').textContent=pushDir===0?'none':(pushDir>0?'pulled in ↓':'pushed away ↑');
+  }});
+})();
+
+// ---------- 6 mechanism 2
+(function(){
+  const S={dir:'toward',drift:1,u:0.45,t:0};const VV=0.6;
+  const upd=()=>{};
+  seg('c6-dir',v=>S.dir=v);seg('c6-drift',v=>S.drift=+v);slide('c6-u','c6-uv',v=>S.u=v,v=>v.toFixed(2)+'c');
+  function sums(){// math coords: wire y=0, T at (0,h). spacing d (units of h)
+    const h=1,d=0.25,N=40,vy=S.dir==='toward'?VV:-VV,vx=S.drift*S.u;let L=0,R=0,P=0;
+    const be2=vx*vx+vy*vy,bp2=vy*vy;
+    for(let i=-N;i<=N;i++){const x=i*d,rx=-x,ry=h,r2=rx*rx+ry*ry,r=Math.sqrt(r2);
+      let cr=vx*ry-vy*rx,sin2=cr*cr/(be2*r2);let E=hv(be2,sin2)/r2;const fx=E*rx/r;if(x<0)L+=fx;else if(x>0)R+=fx;
+      cr=-vy*rx;sin2=bp2>0?cr*cr/(bp2*r2):0;E=hv(bp2,sin2)/r2;P+=-E*rx/r;}
+    return {L,R,P,net:L+R};}
+  CH.push({canvases:[{id:'cv6',a:0.6,am:0.92}],draw(dt,[v]){
+    const {c,W,H}=v;S.t+=dt;c.clearRect(0,0,W,H);
+    const toward=S.dir==='toward';const ty=H*0.2;const glide=((S.t*0.3)%1-0.5)*40;const wy=H*0.74+(toward?-glide:glide);
+    band(c,10,wy,W-20,46);
+    const vy=toward?-VV:VV,vx=S.drift*S.u;// screen coords (y down)
+    const eAng=Math.atan2(vy,vx),pAng=Math.atan2(vy,0),be=Math.hypot(vx,vy);
+    const a=Math.min(W*0.26,200),cx=W/2;
+    for(let x=cx-a*2;x<=cx+a*2+1;x+=a/2){if(Math.abs(x-cx-a)<1||Math.abs(x-cx+a)<1)continue;charge(c,x,wy+10,6,1,{alpha:0.6});charge(c,x,wy-10,6,-1,{alpha:0.6});}
+    [cx-a,cx+a].forEach((x,i)=>{
+      pancake(c,x,wy+10,pAng,VV,16,58,COL.p,0.35,1.1);
+      c.save();c.setLineDash([4,5]);c.strokeStyle=MUTED;c.globalAlpha=0.6;c.beginPath();c.moveTo(x,wy-10);c.lineTo(cx,ty);c.stroke();c.restore();
+      pancake(c,x,wy-10,eAng,be,18,Math.min(120,H*0.3),COL.e,0.75,1.5);
+      arrow(c,x,wy-10,x+vx*70,wy-10+vy*70,COL.vel,2.5,9);
+      charge(c,x,wy+10,8,1);charge(c,x,wy-10,10,-1,{halo:true});
+      txt(c,i===0?'left electron':'right electron',x,wy+40,{size:13,color:MUTED});
+    });
+    const s=sums();const k=60/Math.max(1e-6,Math.abs(s.L));
+    arrow(c,cx+14,ty,cx+14+Math.min(120,s.L*k),ty,COL.e,2.5,8);
+    arrow(c,cx-14,ty,cx-14+Math.max(-120,s.R*k),ty,COL.e,2.5,8);
+    if(Math.abs(s.net)>1e-3*Math.abs(s.L)){const nl=clamp(s.net*k*3,-140,140);arrow(c,cx,ty-30,cx+nl,ty-30,COL.push,4.5,12);txt(c,'net push '+(s.net<0?'←':'→'),cx+nl/2,ty-52,{w:700,size:15,color:COL.push});}
+    else txt(c,'balanced: no net push',cx,ty-40,{w:600,size:15,color:MUTED});
+    charge(c,cx,ty,12,-1,{halo:true});txt(c,'T (still in its own view)',cx,ty+30,{size:13,color:MUTED});
+    arrow(c,W-40,wy+4,W-40,wy+4+(toward?-36:36),COL.vel,2.5,9);txt(c,toward?'wire rises':'wire falls',W-46,wy+(toward?-42:48),{size:13,color:MUTED,align:'right'});
+    const ar=x=>Math.abs(x)<1e-9?'0':(x>0?'→ ':'← ')+Math.abs(x).toFixed(2);
+    $('c6-l').textContent=ar(s.L);$('c6-r').textContent=ar(s.R);$('c6-p').textContent=Math.abs(s.P)<1e-6?'cancel (0)':ar(s.P);
+    $('c6-net').textContent=Math.abs(s.net)<1e-3*Math.abs(s.L)?'0':(s.net<0?'← ':'→ ')+Math.abs(s.net).toFixed(3);
+    const against=(s.net<0)===(S.drift>0);
+    $('c6-say').textContent=Math.abs(s.net)<1e-3*Math.abs(s.L)?'No drift: the wire electrons move straight up, their pancakes lie flat, and left and right mirror each other. Net push zero.':'Each electron\'s crowded band points across its own diagonal motion. One side\'s band faces T more squarely, so that side pushes harder. Net push on T: '+(against?'against':'with')+' the drift.';
+  }});
+})();
+
+// ---------- 7 90-degree rule
+(function(){
+  const S={view:'steps',n:4,t:0,sim:null,trail:[],cam:0};
+  const launch=()=>{S.sim={x:0,y:1,vx:0,vy:-1};S.trail=[];S.cam=0;};
+  seg('c7-view',v=>{S.view=v;$('c7-nwrap').style.display=v==='steps'?'':'none';$('c7-relaunch').style.display=v==='wire'?'':'none';launch();});
+  slide('c7-n','c7-nv',v=>S.n=v|0);$('c7-relaunch').addEventListener('click',launch);launch();
+  CH.push({canvases:[{id:'cv7',a:0.52,am:0.8}],draw(dt,[v]){
+    const {c,W,H}=v;S.t+=dt;c.clearRect(0,0,W,H);
+    if(S.view==='steps'){
+      const cx=W/2,cy=H/2+8,R=Math.min(H*0.36,170),n=S.n;
+      const P=i=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*Math.cos(a),cy+R*Math.sin(a)];};
+      c.save();c.strokeStyle=COL.grey;c.lineWidth=1.5;c.beginPath();for(let i=0;i<=n;i++){const p=P(i);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);}c.stroke();c.restore();
+      const lap=4,f=((S.t%lap)/lap)*n,i=Math.floor(f),fr=f-i;const p0=P(i),p1=P(i+1);const x=p0[0]+(p1[0]-p0[0])*fr,y=p0[1]+(p1[1]-p0[1])*fr;
+      const dx=p1[0]-p0[0],dy=p1[1]-p0[1],m=Math.hypot(dx,dy);
+      arrow(c,x,y,x+dx/m*56,y+dy/m*56,COL.vel,3,10);
+      // push at corners: show at the vertex just reached
+      const q=P(i);const ix=cx-q[0],iy=cy-q[1],im=Math.hypot(ix,iy);arrow(c,q[0],q[1],q[0]+ix/im*46,q[1]+iy/im*46,COL.push,3,10);
+      charge(c,x,y,9,-1,{halo:true});
+      $('c7-say').textContent=n<=6?'With only '+n+' steps, each push turns the motion by '+Math.round(360/n)+'° at once: your staircase. Slide the steps up.':'With '+n+' steps, each push turns the motion by only '+(360/n).toFixed(1)+'°. The path is already nearly a circle, and the speed never changes.';
+      txt(c,'grey: motion   orange: push (always 90° to the motion, inward)',W/2,24,{size:14,color:MUTED});
+    }else{
+      const s=S.sim,k=1,h=0.002;
+      for(let j=0;j<Math.round(dt/h);j++){const ax=k*s.vy/s.y,ay=-k*s.vx/s.y;const mx=s.vx+ax*h/2,my=s.vy+ay*h/2,yy=s.y+s.vy*h/2;const bx=k*my/yy,by=-k*mx/yy;s.x+=mx*h;s.y+=my*h;s.vx+=bx*h;s.vy+=by*h;}
+      S.trail.push([s.x,s.y]);if(S.trail.length>900)S.trail.shift();
+      const sc=Math.min(70,H*0.24),wy=H*0.86;S.cam+=(s.x-S.cam)*Math.min(1,dt*0.8);
+      const X=x=>W*0.45+(x-S.cam)*sc,Y=y=>wy-y*sc;
+      band(c,-20,wy+8,W+40,14);const sh=((S.cam*sc)%60+60)%60;for(let x=-sh;x<W;x+=60)charge(c,x,wy+8,4,-1,{alpha:0.7});
+      txt(c,'wire: its electrons drift →',W-16,wy+30,{align:'right',size:13,color:MUTED});
+      c.save();c.strokeStyle=COL.e;c.lineWidth=2;c.beginPath();S.trail.forEach((p,i)=>{i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1]));});c.stroke();c.restore();
+      const px=X(s.x),py=Y(s.y),sp=Math.hypot(s.vx,s.vy);
+      arrow(c,px,py,px+s.vx/sp*50,py-s.vy/sp*50,COL.vel,3,10);
+      const fx=s.vy/s.y,fy=-s.vx/s.y,fm=Math.hypot(fx,fy);arrow(c,px,py,px+fx/fm*Math.min(70,20+fm*14),py-fy/fm*Math.min(70,20+fm*14),COL.push,3,10);
+      charge(c,px,py,9,-1,{halo:true});
+      txt(c,'speed: '+sp.toFixed(3)+' (never changes)',16,24,{align:'left',size:14,color:MUTED});
+      $('c7-say').textContent='A lone electron, launched straight at the wire. Close to the wire the push is strong: tight U-turns. Far away it is weak: wide turns. The loops never close, so it creeps along the wire, and it never touches it.';
+    }
+  }});
+})();
+
+// ---------- shared electron gas (chapters 8 and 9)
+function makeGas(n){return Array.from({length:n},()=>{const a=Math.random()*7;return {u:Math.random(),v:0.15+0.7*Math.random(),dx:Math.cos(a),dy:Math.sin(a),tl:Math.random()*0.25,U:0,flash:0};});}
+function stepGas(g,dt,drift,R=0.16){g.forEach(e=>{e.tl-=dt;e.flash=Math.max(0,e.flash-dt);if(e.tl<=0){const a=Math.random()*7;e.dx=Math.cos(a);e.dy=Math.sin(a);e.tl=0.06+Math.random()*0.18;e.flash=0.18;}
+  const vx=e.dx*R+drift*0.06;e.u+=vx*dt;e.U+=vx*dt;e.u=((e.u%1)+1)%1;e.v+=e.dy*R*5*dt;if(e.v<0.08){e.v=0.08;e.dy=Math.abs(e.dy);}if(e.v>0.92){e.v=0.92;e.dy=-Math.abs(e.dy);}});}
+function drawWire(c,g,x0,yc,w,h,opt={}){
+  c.save();c.fillStyle=LINE;c.globalAlpha=0.5;c.beginPath();c.roundRect(x0,yc-h/2,w,h,10);c.fill();c.globalAlpha=1;c.strokeStyle=opt.stroke||COL.grey;c.lineWidth=opt.lw||1.4;c.stroke();c.restore();
+  const t=opt.t||0,rows=Math.max(1,Math.round(h/34));
+  for(let r=0;r<rows;r++)for(let x=x0+20;x<x0+w-10;x+=36){const yy=yc-h/2+(r+0.5)*h/rows;charge(c,x+Math.sin(t*23+x+r)*1.2,yy+Math.cos(t*19+x)*1.2,6,1,{alpha:0.55});}
+  const hs=opt.hall||0;
+  g.forEach((e,i)=>{const vv=clamp(e.v+hs*0.32,0.06,0.94);const ex=x0+6+e.u*(w-12),ey=yc-h/2+vv*h;
+    if(e.flash>0){c.save();c.globalAlpha=e.flash/0.18*0.6;c.strokeStyle=COL.push;c.lineWidth=1.2;c.beginPath();c.arc(ex,ey,7,0,7);c.stroke();c.restore();}
+    charge(c,ex,ey,i===0&&opt.tracer?6:4,-1,{alpha:i===0&&opt.tracer?1:0.9});});
+}
+
+// ---------- 8 inside a wire
+(function(){
+  const S={bat:true,d:0.4,t:0,g:makeGas(46),trail:[],avg0:0,avgT:0};
+  const reset=()=>{S.g.forEach(e=>e.U=0);S.trail=[];S.avgT=0;};
+  seg('c8-bat',v=>{S.bat=v==='1';reset();});slide('c8-d','c8-dv',v=>{S.d=v;reset();},v=>v.toFixed(2));$('c8-reset').addEventListener('click',reset);
+  CH.push({canvases:[{id:'cv8',a:0.42,am:0.65}],draw(dt,[v]){
+    const {c,W,H}=v;S.t+=dt;S.avgT+=dt;c.clearRect(0,0,W,H);
+    const drift=S.bat?S.d:0;stepGas(S.g,dt,drift);
+    const x0=20,w=W-40,yc=H*0.46,h=H*0.6;
+    const e0=S.g[0];S.trail.push([e0.u,e0.v]);if(S.trail.length>70)S.trail.shift();
+    drawWire(c,S.g,x0,yc,w,h,{t:S.t,tracer:true});
+    c.save();c.strokeStyle=COL.e;c.lineWidth=2;c.globalAlpha=0.8;c.beginPath();let prev=null;S.trail.forEach(p=>{const X=x0+6+p[0]*(w-12),Y=yc-h/2+p[1]*h;if(prev&&Math.abs(prev[0]-p[0])>0.5){c.moveTo(X,Y);}else if(prev)c.lineTo(X,Y);else c.moveTo(X,Y);prev=p;});c.stroke();c.restore();
+    const avg=S.g.reduce((a,e)=>a+e.U,0)/S.g.length;const mx=x0+w*0.5+((avg*(w-12))%(w*0.5));
+    c.save();c.strokeStyle=COL.push;c.lineWidth=3;const my=yc+h/2+20;c.beginPath();c.moveTo(mx-8,my-8);c.lineTo(mx+8,my+8);c.moveTo(mx+8,my-8);c.lineTo(mx-8,my+8);c.stroke();c.restore();
+    txt(c,'average position of all electrons',mx,my+22,{size:13,color:COL.push});
+    if(S.bat){arrow(c,W-130,24,W-40,24,COL.e,2.5,9);txt(c,'battery adds drift',W-140,24,{align:'right',size:13,color:MUTED});}
+    $('c8-avg').textContent=S.avgT>0.5?(avg/S.avgT*100).toFixed(1)+' units/s':'…';$('c8-z').textContent='16 units/s';
+  }});
+})();
+
+// ---------- 9 two wires
+(function(){
+  const S={sc:1,dA:1,t:0,gA:makeGas(44),gB:makeGas(44),bOff:0,yB:0.34,vB:0,target:null,osc:false,ph:0,drag:false,ind:0,hallB:0,hallA:0};
+  const cv=$('cv9');let last=null;
+  const says=()=>{const s=S.sc;if(s===1)return 'Wire B is unplugged: its electrons zig-zag with no drift. For every electron heading toward wire A (pushed one way along the wire) there is one heading away (pushed the other way). All the tiny pushes cancel: no push on wire B, no current.';
+    if(s===2)return 'Both wires\' electrons drift the same way. Each drifting electron in B sees A\'s protons squished and A\'s electrons relaxed (chapter 5), so it is pulled toward A. The electrons crowd very slightly to B\'s lower edge, and that shifted charge drags B\'s fixed atoms along: the whole of wire B is pulled toward A. Wire A is pulled toward B the same way.';
+    if(s===3)return 'The drifts are opposite. To each drifting electron in B, A\'s electrons rush past faster than A\'s protons and squish more, so A looks negative. B\'s electrons crowd to its upper edge and drag the wire away: the wires push apart.';
+    return 'Moving the whole of wire B toward A: its electrons and protons both move toward A. The electrons are pushed against A\'s drift (chapter 6), the protons the other way, so the wire as a whole is not shoved sideways, but the loose electrons flow: a current, with no battery. That current then pushes back on your hand (it always resists the motion).';};
+  const updSay=()=>$('c9-say').textContent=says();
+  seg('c9-sc',v=>{S.sc=+v;$('c9-move').style.display=S.sc===4?'':'none';S.osc=false;S.target=null;S.vB=0;S.yB=0.34;updSay();});
+  $('c9-flip').addEventListener('click',()=>{S.dA*=-1;});
+  $('c9-down').addEventListener('click',()=>{S.osc=false;S.target=0.56;});$('c9-up').addEventListener('click',()=>{S.osc=false;S.target=0.2;});$('c9-osc').addEventListener('click',()=>{S.osc=!S.osc;S.target=null;});
+  const yOf=e=>{const r=cv.getBoundingClientRect();return (e.clientY-r.top)/r.height;};
+  cv.addEventListener('pointerdown',e=>{if(S.sc!==4)return;S.drag=true;S.osc=false;S.target=null;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!S.drag)return;const y=clamp(yOf(e),0.18,0.58);S.vB=S.vB*0.5+0.5*(y-S.yB)/Math.max(1/60,0.016)*0.3;S.yB=y;});
+  cv.addEventListener('pointerup',()=>{S.drag=false;});
+  updSay();
+  CH.push({canvases:[{id:'cv9',a:0.58,am:0.9},{id:'cv9b',a:0.3,am:0.45}],draw(dt,[v,v2]){
+    const {c,W,H}=v;S.t+=dt;c.clearRect(0,0,W,H);
+    // drifts
+    let dB=0;if(S.sc===2)dB=S.dA;if(S.sc===3)dB=-S.dA;
+    if(S.sc===4){
+      if(S.osc){S.ph+=dt*2.2;const ny=0.38+0.17*Math.sin(S.ph);S.vB=(ny-S.yB)/dt;S.yB=ny;}
+      else if(S.target!=null){const df=S.target-S.yB;const st=Math.sign(df)*Math.min(Math.abs(df),dt*0.35);S.yB+=st;S.vB=st/dt;if(Math.abs(df)<0.003){S.target=null;S.vB=0;}}
+      else if(!S.drag){S.vB*=Math.pow(0.02,dt);}
+      const raw=-S.vB*S.dA*3.2;S.ind+=(raw-S.ind)*Math.min(1,dt*8);dB=clamp(S.ind,-1.4,1.4);
+    } else S.ind=0;
+    const dAv=S.dA*0.5;stepGas(S.gA,dt,dAv*1.0);stepGas(S.gB,dt,dB*0.5);
+    // hall + bowing
+    let hallT=0;if(S.sc===2)hallT=1;if(S.sc===3)hallT=-1;
+    S.hallB+=(hallT-S.hallB)*Math.min(1,dt*3);S.bOff+=(hallT*14-S.bOff)*Math.min(1,dt*2.5);
+    const wAy=H*0.8,wh=Math.min(60,H*0.13),x0=24,ww=S.sc===4?W*0.68:W-48;
+    const wBy=S.sc===4?H*S.yB:H*0.34+S.bOff;
+    // wire A
+    drawWire(c,S.gA,x0,wAy-(S.sc===2||S.sc===3?S.bOff*0.6:0),ww,wh,{t:S.t,hall:-S.hallB});
+    txt(c,'Wire A (battery): electrons drift '+(S.dA>0?'→':'←'),x0,wAy+wh/2+18,{align:'left',size:14,color:MUTED});
+    // wire B
+    drawWire(c,S.gB,x0,wBy,ww,wh,{t:S.t,hall:S.hallB,stroke:S.sc===4?COL.vel:COL.grey,lw:S.sc===4?2.2:1.4});
+    const lab=S.sc===1?'Wire B (unplugged): no drift':S.sc===4?'Wire B (no battery), moved by hand':'Wire B (battery): electrons drift '+(dB>0?'→':'←');
+    txt(c,lab,x0,wBy-wh/2-14,{align:'left',size:14,color:MUTED});
+    // forces
+    if(S.sc===2||S.sc===3){const dir=S.sc===2?1:-1;const mx=x0+ww/2;arrow(c,mx,wBy+dir*(wh/2+4),mx,wBy+dir*(wh/2+40),COL.push,4,12);arrow(c,mx+60,wAy-dir*(wh/2+4),mx+60,wAy-dir*(wh/2+40),COL.push,4,12);
+      txt(c,dir>0?'pulled together':'pushed apart',mx+80,(wBy+wAy)/2,{align:'left',w:700,size:15,color:COL.push});}
+    if(S.sc===1){const p1=x0+ww*0.3,p2=x0+ww*0.7;arrow(c,p1,wBy-10,p1,wBy+14,COL.vel,2,7);arrow(c,p1,wBy+18,p1-S.dA*26,wBy+18,COL.push,2.2,7);arrow(c,p2,wBy+10,p2,wBy-14,COL.vel,2,7);arrow(c,p2,wBy-18,p2+S.dA*26,wBy-18,COL.push,2.2,7);txt(c,'opposite nudges cancel',x0+ww/2,wBy+wh/2+18,{size:14,color:MUTED});}
+    if(S.sc===4){
+      const rx=x0+ww,cr=W-30,by=H*0.62;
+      c.save();c.strokeStyle=COL.grey;c.lineWidth=2;c.beginPath();c.moveTo(rx+6,H*0.12);c.lineTo(rx+6,H*0.66);c.moveTo(x0-10,H*0.12);c.lineTo(x0-10,H*0.66);c.stroke();
+      c.beginPath();c.moveTo(rx+6,H*0.14);c.lineTo(cr,H*0.14);c.lineTo(cr,H*0.66);c.lineTo(x0-10,H*0.66);c.stroke();c.restore();
+      txt(c,'rails (sliding contacts)',rx+12,H*0.1,{align:'left',size:12,color:MUTED});
+      const glow=clamp(Math.abs(S.ind)*0.9,0,1);const bx=(rx+cr)/2+8;
+      if(glow>0.05){c.save();c.globalAlpha=0.5*glow;c.fillStyle='#f2b33d';c.beginPath();c.arc(bx,by-60,36,0,7);c.fill();c.restore();}
+      c.save();c.fillStyle=glow>0.05?'#fde7b0':CARD;c.strokeStyle=glow>0.05?'#d99a1c':COL.grey;c.lineWidth=2;c.beginPath();c.arc(bx,by-60,17,0,7);c.fill();c.stroke();c.restore();
+      txt(c,glow>0.05?'bulb on':'bulb off',bx,by-28,{size:12,color:MUTED});
+      if(Math.abs(S.vB)>0.02){const dir=Math.sign(S.vB);const hx=x0+ww*0.62,px=x0+ww*0.38;
+        arrow(c,hx,wBy+dir*(wh/2+4),hx,wBy+dir*(wh/2+44),COL.vel,3,10);txt(c,'your hand',hx+10,wBy+dir*(wh/2+30),{align:'left',size:13,color:COL.vel,w:600});
+        if(Math.abs(S.ind)>0.08){arrow(c,px,wBy-dir*(wh/2+4),px,wBy-dir*(wh/2+40),COL.push,3,10);txt(c,'push back',px+10,wBy-dir*(wh/2+28),{align:'left',size:13,color:COL.push,w:600});}}
+      txt(c,'drag me',x0+ww-8,wBy-wh/2-14,{align:'right',size:13,color:COL.vel,w:600});
+    }
+    // readouts
+    $('c9-f').textContent=S.sc===1?'0':S.sc===2?'pulled toward A (2 mN/m at 10 A, 1 cm)':S.sc===3?'pushed away (2 mN/m at 10 A, 1 cm)':(Math.abs(S.ind)>0.08?'resists your motion':'0');
+    $('c9-i').textContent=S.sc===1?'none':S.sc===4?(Math.abs(S.ind)>0.05?'induced, electrons '+(S.ind>0?'→':'←'):'none (not moving)'):'from its battery';
+    // zoom canvas: what one drifting electron in B sees
+    {const {c:z,W:ZW,H:ZH}=v2;z.clearRect(0,0,ZW,ZH);const wy=ZH*0.68;band(z,10,wy,ZW-20,40);
+      let gp=40,ge=40,title='Zoom: one electron in B, on average';
+      if(S.sc===2){gp=40/1.25;ge=40*1.1;title='Zoom: B\'s drifting electron sees A look +';}
+      if(S.sc===3){gp=40/1.1;ge=40/1.6;title='Zoom: B\'s drifting electron sees A look −';}
+      if(S.sc===4){title='Zoom: B\'s electrons see tilted pancakes';}
+      if(S.sc!==4){for(let x=20;x<ZW;x+=gp)charge(z,x,wy+9,6,1);for(let x=20;x<ZW;x+=ge)charge(z,x,wy-9,6,-1);}
+      else{const vy=S.vB>0.02?-0.6:S.vB<-0.02?0.6:0;const ang=Math.atan2(vy,S.dA*0.5);for(let x=ZW*0.25;x<ZW;x+=ZW*0.5){if(vy!==0)pancake(z,x,wy-9,ang,0.7,14,46,COL.e,0.6,1.2);charge(z,x,wy-9,7,-1);charge(z,x,wy+9,6,1);}}
+      charge(z,ZW/2,ZH*0.24,9,-1,{halo:true});
+      const pd=S.sc===2?1:S.sc===3?-1:0;if(pd)arrow(z,ZW/2,ZH*0.24+pd*12,ZW/2,ZH*0.24+pd*(pd>0?44:22),COL.push,3,9);
+      if(S.sc===4&&Math.abs(S.ind)>0.08)arrow(z,ZW/2+12,ZH*0.24,ZW/2+12+Math.sign(S.ind)*44,ZH*0.24,COL.push,3,9);
+      txt(z,title,14,18,{align:'left',size:13,color:MUTED});}
+  }});
+})();
+
+// ---------- 10 magnets
+(function(){
+  const S={hi:false,pair:'ns',t:0,off:0,vel:0,hold:0};
+  seg('c10-show',v=>S.hi=v==='1');seg('c10-pair',v=>{S.pair=v;S.off=0;S.vel=0;S.hold=0;});
+  CH.push({canvases:[{id:'cv10',a:0.42,am:0.7},{id:'cv10b',a:0.4,am:0.62}],draw(dt,[v,v2]){
+    S.t+=dt;
+    {const {c,W,H}=v;c.clearRect(0,0,W,H);
+      const cols=6,rows=3,r=Math.min(26,H*0.11),gap=r*2+6,x0=W*0.08+r,y0=H*0.24+r;
+      const L=x0-r-14,T=y0-r-14,Rr=x0+(cols-1)*gap+r+14,B=y0+(rows-1)*gap+r+14;
+      c.save();c.strokeStyle=COL.mag;c.lineWidth=3;c.beginPath();c.roundRect(L,T,Rr-L,B-T,14);c.stroke();c.restore();
+      const per=(Rr-L)*2+(B-T)*2,s=((S.t*60)%per);
+      for(let k=0;k<10;k++){let d=(s+k*per/10)%per;let x,y;const wT=Rr-L,hT=B-T;
+        if(d<wT){x=Rr-d;y=T;}else if(d<wT+hT){x=L;y=T+(d-wT);}else if(d<2*wT+hT){x=L+(d-wT-hT);y=B;}else{x=Rr;y=B-(d-2*wT-hT);}
+        c.fillStyle=COL.mag;c.beginPath();c.arc(x,y,4,0,7);c.fill();}
+      for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const cx=x0+i*gap,cy=y0+j*gap;c.save();c.strokeStyle=COL.grey;c.lineWidth=1.3;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();c.restore();
+        const a=-S.t*2.2+(i+j)*0.3;c.fillStyle=COL.mag;c.beginPath();c.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),3.5,0,7);c.fill();}
+      if(S.hi){const cx=x0+2*gap,cy=y0+gap,mx=cx+gap/2;c.save();c.fillStyle='rgba(232,113,10,0.18)';c.fillRect(mx-6,cy-r,12,2*r);c.restore();
+        arrow(c,mx-12,cy+12,mx-12,cy-12,COL.push,2,7);arrow(c,mx+12,cy-12,mx+12,cy+12,COL.push,2,7);txt(c,'touching sides run opposite ways: cancel',mx,cy+r+22,{size:13,color:COL.push,w:600});}
+      const tx=Rr+24;txt(c,'Each loop: one atom\'s tiny current',tx,H*0.28,{align:'left',size:14,color:MUTED});txt(c,'Purple: what is left,',tx,H*0.5,{align:'left',size:14,color:COL.mag,w:600});txt(c,'one edge current',tx,H*0.5+20,{align:'left',size:14,color:COL.mag,w:600});txt(c,'This face is N',tx,H*0.74,{align:'left',size:14,color:MUTED});txt(c,'(anticlockwise as you look)',tx,H*0.74+20,{align:'left',size:13,color:MUTED});
+    }
+    {const {c,W,H}=v2;c.clearRect(0,0,W,H);
+      const attract=S.pair==='ns';const acc=attract?-60:60;
+      if(S.hold>0){S.hold-=dt;if(S.hold<=0){S.off=0;S.vel=0;}}else{S.vel+=acc*dt;S.off+=S.vel*dt;if(S.off<-46||S.off>90){S.hold=1.2;S.off=clamp(S.off,-46,90);S.vel=0;}}
+      const cy=H*0.55,mw=Math.min(170,W*0.25),mh=H*0.5,gap=110;
+      const ax=W/2-gap/2-mw,bx=W/2+gap/2+S.off;
+      const mag=(x,flip)=>{c.save();c.strokeStyle=COL.grey;c.lineWidth=1.5;c.fillStyle=LINE;c.globalAlpha=0.6;c.beginPath();c.roundRect(x,cy-mh/2,mw,mh,8);c.fill();c.globalAlpha=1;c.stroke();c.restore();
+        const left=flip?'N':'S',right=flip?'S':'N';txt(c,left,x+22,cy,{w:700,size:20});txt(c,right,x+mw-22,cy,{w:700,size:20});
+        const top=x+mw/2;if(!flip){dotOut(c,top,cy-mh/2,9,COL.mag);cross(c,top,cy+mh/2,9,COL.mag);}else{cross(c,top,cy-mh/2,9,COL.mag);dotOut(c,top,cy+mh/2,9,COL.mag);}};
+      mag(ax,false);mag(bx,!attract);
+      txt(c,attract?'N facing S: top edges both flow out of the page (dots), bottom both in (crosses). Same direction: pull together.':'N facing N: the facing edges flow in opposite directions. Opposite: push apart.',W/2,24,{size:14,color:MUTED});
+      const mid=(ax+mw+bx)/2;if(attract){arrow(c,ax+mw+6,cy,mid-6,cy,COL.push,3.5,11);arrow(c,bx-6,cy,mid+6,cy,COL.push,3.5,11);}else{arrow(c,mid-8,cy,ax+mw+8,cy,COL.push,3.5,11);arrow(c,mid+8,cy,bx-8,cy,COL.push,3.5,11);}
+    }
+  }});
+})();
+
+// ---------- 11 energy
+(function(){
+  const S={on:false,front:0,t:0,ac:false,el:[]};
+  for(let i=0;i<24;i++)S.el.push(i/24);
+  $('c11-sw').addEventListener('click',()=>{S.on=!S.on;S.front=0;$('c11-sw').textContent=S.on?'Open the switch':'Close the switch';});
+  seg('c11-ac',v=>S.ac=v==='ac');
+  CH.push({canvases:[{id:'cv11',a:0.55,am:0.85}],draw(dt,[v]){
+    const {c,W,H}=v;S.t+=dt;c.clearRect(0,0,W,H);
+    if(S.on)S.front=Math.min(1,S.front+dt*1.6);else S.front=Math.max(0,S.front-dt*3);
+    const ph=S.ac?Math.sin(S.t*2*Math.PI*0.35):1;const amp=S.on?ph:0;const pw=S.on?(S.ac?ph*ph:1):0;
+    const bx0=40,bx1=90,lx0=W-130,lx1=W-50,ty=H*0.3,by=H*0.72;
+    c.save();c.strokeStyle=COL.grey;c.lineWidth=1.5;c.strokeRect(bx0,ty-20,bx1-bx0,by-ty+40);c.restore();
+    txt(c,S.ac?'mains':'battery',(bx0+bx1)/2,by+44,{size:13,color:MUTED});
+    txt(c,'+',(bx0+bx1)/2,ty,{w:700,size:20,color:amp>=0?COL.p:COL.e});txt(c,'−',(bx0+bx1)/2,by,{w:700,size:22,color:amp>=0?COL.e:COL.p});
+    c.save();c.strokeStyle=INK;c.lineWidth=2.5;c.beginPath();c.moveTo(bx1,ty);c.lineTo(lx0,ty);c.moveTo(bx1,by);c.lineTo(lx0,by);c.stroke();c.restore();
+    const glow=pw*S.front;
+    if(glow>0.05){c.save();c.globalAlpha=0.45*glow;c.fillStyle='#f2b33d';c.beginPath();c.arc((lx0+lx1)/2,(ty+by)/2,70,0,7);c.fill();c.restore();}
+    c.save();c.fillStyle=glow>0.05?'#fde7b0':CARD;c.strokeStyle=glow>0.05?'#d99a1c':COL.grey;c.lineWidth=2;c.beginPath();c.roundRect(lx0,ty-20,lx1-lx0,by-ty+40,8);c.fill();c.stroke();c.restore();
+    txt(c,'lamp',(lx0+lx1)/2,(ty+by)/2,{w:700,size:16});
+    $('c11-lamp').textContent=glow>0.05?(S.ac?'on (flickers 100×/s, too fast to see)':'on'):'off';
+    const fx=bx1+(lx0-bx1)*S.front;
+    if(S.front>0){
+      const sgn=Math.sign(amp)||1,mag=Math.abs(amp);
+      for(let x=bx1+20;x<fx;x+=48){const k=1-(x-bx1)/(lx0-bx1)*0.6;const sz=6*k*Math.max(0.2,mag);
+        c.save();c.strokeStyle=sgn>0?COL.p:COL.e;c.lineWidth=2;c.beginPath();c.moveTo(x-sz,ty-14);c.lineTo(x+sz,ty-14);if(sgn>0){c.moveTo(x,ty-14-sz);c.lineTo(x,ty-14+sz);}c.stroke();
+        c.strokeStyle=sgn>0?COL.e:COL.p;c.beginPath();c.moveTo(x-sz,by+14);c.lineTo(x+sz,by+14);if(sgn<0){c.moveTo(x,by+14-sz);c.lineTo(x,by+14+sz);}c.stroke();c.restore();}
+      for(let x=bx1+44;x<fx-10;x+=96){c.save();c.setLineDash([4,4]);c.strokeStyle=COL.hair;c.globalAlpha=0.3+0.6*mag;c.lineWidth=1.3;c.beginPath();c.moveTo(x,ty+6);c.lineTo(x,by-6);c.stroke();c.restore();
+        const dy=sgn>0?1:-1;arrow(c,x,(ty+by)/2+dy*20,x,(ty+by)/2+dy*36,COL.hair,1.3,6);}
+      for(let x=bx1+92;x<fx-10;x+=96){c.save();c.globalAlpha=0.4+0.6*mag;if(sgn>0){cross(c,x,(ty+by)/2-40,8,COL.mag);cross(c,x,(ty+by)/2+40,8,COL.mag);}else{dotOut(c,x,(ty+by)/2-40,8,COL.mag);dotOut(c,x,(ty+by)/2+40,8,COL.mag);}c.restore();}
+      if(S.front>=1&&pw>0.02){const my=(ty+by)/2;const sp=((S.t*80)%60);c.save();c.strokeStyle=COL.vel;c.lineWidth=4;c.globalAlpha=0.35+0.65*pw;c.setLineDash([22,38]);c.lineDashOffset=-sp;c.beginPath();c.moveTo(bx1+12,my);c.lineTo(lx0-34,my);c.stroke();c.restore();
+        arrow(c,lx0-40,my,lx0-6,my-26,COL.vel,3.5,11);arrow(c,lx0-40,my,lx0-6,my+26,COL.vel,3.5,11);txt(c,'energy flow',(bx1+lx0)/2,my-14,{size:13,color:COL.vel,w:600});}
+      if(S.front<1){c.save();c.strokeStyle=COL.push;c.lineWidth=2;c.beginPath();c.moveTo(fx,ty-26);c.lineTo(fx,ty+26);c.moveTo(fx,by-26);c.lineTo(fx,by+26);c.stroke();c.restore();txt(c,'signal front (near light speed)',fx,ty-40,{size:12,color:COL.push});}
+    }
+    // electrons inside wires: crawl / jiggle
+    S.el.forEach((p,i)=>{let x;if(S.on&&S.front>=1){x=S.ac?p+0.006*Math.sin(S.t*2*Math.PI*0.35):p+0.0015*S.t%1;}else x=p;x=((x%1)+1)%1;const X=bx1+10+x*(lx0-bx1-20);charge(c,X,ty,3.2,-1,{alpha:0.9});charge(c,X,by,3.2,-1,{alpha:0.9});});
+    txt(c,S.on?(S.ac?'electrons in the wire jiggle back and forth, going nowhere':'electrons in the wire crawl: watch how slowly'):'switch open: no surface charges, no flow',W/2,H-16,{size:13,color:MUTED});
+  }});
+})();
+
+// 12 summary
+CH.push({canvases:[],draw(){}});
+
+// ---------------------------------------------------------------- navigation + loop
+const secs=[...document.querySelectorAll('section.ch')];const rail=$('rail');let cur=0;let views=[];
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.title;b.addEventListener('click',()=>go(i));rail.appendChild(b);});
+function layout(){readTheme();views=(CH[cur].canvases||[]).map(o=>setupCanvas($(o.id),o.a,o.am));}
+function go(i){cur=clamp(i,0,secs.length-1);secs.forEach((s,k)=>s.classList.toggle('on',k===cur));[...rail.children].forEach((b,k)=>{b.classList.toggle('on',k===cur);if(k===cur)b.scrollIntoView({block:'nearest',inline:'center'});});
+  $('prev').disabled=cur===0;$('next').disabled=cur===secs.length-1;history.replaceState(null,'','#'+cur);layout();window.scrollTo({top:0});}
+$('prev').addEventListener('click',()=>go(cur-1));$('next').addEventListener('click',()=>go(cur+1));
+window.addEventListener('resize',()=>layout());
+if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>layout());
+let lastT=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+  if(views.length===CH[cur].canvases.length){try{CH[cur].draw(dt,views);}catch(err){console.error(err);}}
+  requestAnimationFrame(loop);}
+const h=parseInt((location.hash||'#0').slice(1),10);go(isNaN(h)?0:h);requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

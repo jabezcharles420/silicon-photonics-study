@@ -287,4 +287,7 @@ hide:
 !!! tip "Study tip"
     Read *Background* first. Try the *Check yourself* questions before re-reading the sections you got wrong.
 
+!!! example "Interactive lab"
+    [Magnetism from hairs](interactive/magnetism-lab.html): curl and divergence, the pancake, kinks, why moving charges feel magnetism, two wires, magnets and how energy reaches a lamp, all as animations you can play with.
+
 <p class="fineprint">Personal study notes; not affiliated with the authors or publishers of the books and papers.</p>
