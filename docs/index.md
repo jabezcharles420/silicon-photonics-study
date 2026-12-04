@@ -293,4 +293,7 @@ hide:
 !!! example "Interactive lab"
     [Electricity from balls and hairs](interactive/electricity-lab.html): push vs flow, why the bulb lights instantly, where energy really travels, why 50 Hz barely radiates, the surface-charge trick, energy, DC and AC.
 
+!!! example "Interactive lab"
+    [Magnets, generators and Earth](interactive/magnets-generators-lab.html): field vs feeling a push, moving wires, why generators can't make free electricity, why poles come in pairs, N–N slipping, domains, Earth's dynamo, and why iron is cheap.
+
 <p class="fineprint">Personal study notes; not affiliated with the authors or publishers of the books and papers.</p>

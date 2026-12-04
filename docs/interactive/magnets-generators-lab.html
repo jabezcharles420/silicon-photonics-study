@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnets, generators and Earth: an interactive lab</title>
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --ink:#1d1d1b; --muted:#5f5e5a; --line:#e3e1da; --soft:#f1efe8;
+  --accent:#2f6fe4; --accent-soft:#e6f0fd; --warn:#e8710a;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#161615; --card:#1f1f1e; --ink:#ecebe7; --muted:#a3a19a; --line:#34332f; --soft:#2a2a28; --accent:#6ea2f5; --accent-soft:#1f2c42; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 10px;max-width:980px;margin:0 auto}
+header h1{font-size:22px;font-weight:600;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .rail{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:980px;margin:0 auto;scrollbar-width:thin}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:980px;margin:0 auto;padding:14px 16px 60px}
+section.ch{display:none}
+section.ch.on{display:block}
+h2{font-size:20px;font-weight:600;margin:6px 0 6px}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+.lead{font-size:16px;margin:0 0 12px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0}
+.stage canvas{display:block;width:100%;touch-action:pan-y}
+#cv2,#cv9{touch-action:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:8px;font-size:14px;cursor:pointer}
+.slider{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.slider input{width:150px}
+.slider b{color:var(--ink);font-weight:600;min-width:44px;display:inline-block}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.ro{background:var(--soft);border-radius:8px;padding:8px 10px}
+.ro span{display:block;font-size:13px;color:var(--muted)}
+.ro b{font-size:17px;font-weight:600}
+.say{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.notice{margin:6px 0 0;padding-left:20px}
+.notice li{margin:3px 0}
+.real{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.pager .btn{padding:8px 14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:12px 0}
+details summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin:6px 0}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Magnets, generators and Earth: an interactive lab</h1>
+  <p>Your second set of doubts, one chapter each, with the same balls-and-hairs picture. A magnetic push is the extra push that moving hairs give to moving balls. Animations exaggerate and slow things down; real numbers are at the bottom of each chapter. The last chapter lists what was wrong in the earlier page and text. Companion page: <a href="electricity-lab.html">Electricity from balls and hairs</a> (what electricity, DC and AC are).</p>
+</header>
+<nav><div class="rail" id="rail"></div></nav>
+<main id="main">
+
+<!-- ============ 0. FIELD VS FEELING ============ -->
+<section class="ch" data-title="0 · How can a magnet exist alone?">
+  <h2>0. A magnet makes its field alone. Feeling a push needs a second thing.</h2>
+  <p class="lead">Two different ideas get mixed up. <b>Making</b> a magnetic field needs only moving (or spinning) charges, and a magnet has billions of them inside. <b>Feeling</b> a push from that field needs a second moving charge: a compass, another magnet, a wire with current. Drag the compass around. Then remove it: the field is exactly as before.</p>
+  <div class="controls"><div class="seg" id="c0-cmp"><button data-v="1" class="on">Compass in</button><button data-v="0">Compass out</button></div></div>
+  <div class="stage"><canvas id="cv0"></canvas></div>
+  <div class="say" id="c0-say"></div>
+  <p>Same with gravity: Earth's gravity is there whether or not an apple is around to fall. A single electron also has its own field (its hairs, plus a tiny built-in magnetism from its spin). "Relational" applies only to the push: a field pushes on something only when that something is there.</p>
+  <h3>So does a magnet contain a little electricity, like a small exciter?</h3>
+  <p>Half right. A magnet behaves like a coil with current flowing round it, and that's why the two look identical from outside. But it isn't a current of drifting electrons that crash into atoms, so nothing gets used up and no battery is needed. It comes from each electron's <b>spin</b>, a built-in quantum property that makes every electron a tiny permanent magnet. Picturing spin as a tiny current loop is a useful picture, but not literally a ball spinning. In iron, the spins of neighbouring atoms line up; in copper they pair up and cancel.</p>
+  <p>Also: a magnet is <b>not</b> + at one end and − at the other. N and S are not charges. A magnet is electrically neutral, like any lump of metal.</p>
+  <p class="real">Field lines here are computed for a bar magnet (as if each end were a "pole"), which is accurate outside the magnet. Inside, the field runs from S back to N, closing every loop.</p>
+</section>
+
+<!-- ============ 1. WIRE A / WIRE B ============ -->
+<section class="ch" data-title="1 · Moving wires">
+  <h2>1. Moving a wire past another wire: why "unpowered" gives exactly zero</h2>
+  <p class="lead">Drag Wire B up and down (or press "shake"). With Wire A unpowered, its electrons and protons are perfectly matched and nothing is moving along it, so it has <b>no magnetic field at all</b>. Moving B through "nothing" pushes nothing. Power Wire A and it surrounds itself with a field (⊙); now a moving Wire B gets its electrons pushed along it.</p>
+  <div class="controls">
+    <div class="seg" id="c1-a"><button data-v="0" class="on">Wire A unpowered</button><button data-v="1">Wire A powered</button></div>
+    <button class="btn" id="c1-shake">Shake Wire B</button>
+  </div>
+  <div class="stage"><canvas id="cv1"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Magnetic field from A at B</span><b id="c1-b">0</b></div>
+    <div class="ro"><span>Speed of B</span><b id="c1-v">0</b></div>
+    <div class="ro"><span>Push along B (= field × speed)</span><b id="c1-p">0</b></div>
+  </div>
+  <div class="say" id="c1-say"></div>
+  <ul class="notice">
+    <li>Moving <b>away</b> from A pushes B's electrons one way; moving <b>toward</b> A pushes them the other way. Shaking B back and forth gives AC in B.</li>
+    <li>Farther from A the field is weaker, so the same speed gives less push.</li>
+    <li>Two powered wires standing still also push each other (same direction currents attract). Then nothing needs to move except the drifting electrons. That's what "Wire B doesn't need to move" meant.</li>
+  </ul>
+  <p class="real">Rule: push on each electron = charge × speed × field (the magnetic part of the force, F = qv × B). The field of a long straight wire falls off as 1/distance.</p>
+</section>
+
+<!-- ============ 2. GENERATOR ============ -->
+<section class="ch" data-title="2 · Generators: is electricity free?">
+  <h2>2. A generator converts push into electricity. It can't create energy.</h2>
+  <p class="lead">A spinning magnet sweeps its field past coils of wire. That's chapter 1, turned into a circle. Try the loads, then switch the turbine <b>off</b> and watch who slows the rotor down.</p>
+  <div class="controls">
+    <div class="seg" id="c2-load"><button data-v="0" class="on">Nothing plugged in</button><button data-v="1">One 100 W bulb</button><button data-v="2">10 kW of heaters</button></div>
+    <div class="seg" id="c2-drive"><button data-v="1" class="on">Turbine pushing</button><button data-v="0">Turbine off</button></div>
+  </div>
+  <div class="stage"><canvas id="cv2"></canvas></div>
+  <div class="stage"><canvas id="cv2b"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Rotor speed</span><b id="c2-rpm">3000 rpm</b></div>
+    <div class="ro"><span>Voltage (push)</span><b id="c2-v">230 V</b></div>
+    <div class="ro"><span>Current (flow)</span><b id="c2-i">0 A</b></div>
+    <div class="ro"><span>Electricity out</span><b id="c2-out">0 W</b></div>
+    <div class="ro"><span>Fuel power in</span><b id="c2-in">50 W</b></div>
+    <div class="ro"><span>Energy: fuel used / delivered</span><b id="c2-e">0 / 0 J</b></div>
+  </div>
+  <div class="say" id="c2-say"></div>
+  <h3>So is electricity free?</h3>
+  <ul class="notice">
+    <li><b>The copper and its electrons are never used up.</b> You're right about that. They are the bicycle chain, not the fuel.</li>
+    <li><b>But current in the coil pushes back on the magnet.</b> The moment a load draws current, that current's own magnetism brakes the rotor (Lenz's rule). The more power you take out, the harder the brake. Turn the turbine off with heaters plugged in: the rotor stops in about a second, because its spinning energy has been poured into the heaters.</li>
+    <li><b>So every joule of electricity is a joule of push you had to supply</b>: burning coal or gas to make steam, falling water, wind, nuclear heat. Fuel used is always a bit more than electricity delivered (friction and heat losses). That's the price you pay on your bill.</li>
+    <li><b>The exciter</b> in big power stations just makes the rotor a strong electromagnet, using around 1% of the output or less. Energy doesn't come from it; the turbine pays for everything.</li>
+    <li><b>Why store electricity, then?</b> Because the push must be supplied at the same moment the electricity is used. Sun and wind don't arrive when you switch your fan on, so we store energy (batteries, pumped water) for later.</li>
+  </ul>
+  <p class="real">Real numbers: a 2-pole rotor spinning 3,000 times a minute gives 50 Hz. Notice the voltage stays 230 V whatever you plug in, as long as the speed is kept up; only the current changes. Large generators turn about 98% of the mechanical push into electricity.</p>
+</section>
+
+<!-- ============ 3. LOOPS & PAIRS ============ -->
+<section class="ch" data-title="3 · Why poles come in pairs">
+  <h2>3. A magnet is a stack of tiny loops: that's why N and S come together</h2>
+  <p class="lead">Left: the end face of a magnet, made of tiny loops all circulating the same way. Where two loops touch, their currents run opposite and cancel. Only the outer edge is left: one big loop. Right: the same magnet seen from the side. The edge current comes out of the screen on top (⊙) and goes in at the bottom (⊗).</p>
+  <div class="controls">
+    <div class="seg" id="c3-view"><button data-v="tiny" class="on">Show tiny loops</button><button data-v="net">Show what's left (edge current)</button></div>
+    <button class="btn" id="c3-cut">Cut the magnet</button><button class="btn" id="c3-reset">Reset</button>
+  </div>
+  <div class="stage"><canvas id="cv3"></canvas></div>
+  <ul class="notice">
+    <li><b>N face:</b> look at it and the current circulates anticlockwise. <b>S face:</b> the very same loop seen from behind, so it looks clockwise.</li>
+    <li><b>Cut it:</b> every piece is still a stack of loops, so every piece has its own edge current, its own anticlockwise face and its own clockwise face. You can't have a loop with only a front.</li>
+    <li><b>Still no + and −.</b> A charged balloon is slightly attracted to a magnet just as it is to a spoon or any metal (it pulls the metal's electrons a little), with nothing special about N or S.</li>
+  </ul>
+  <p class="real">Down to a single atom or a single electron, the magnet still has both faces. Nobody has ever found a lone N or lone S ("magnetic monopole").</p>
+</section>
+
+<!-- ============ 4. N-N SLIP ============ -->
+<section class="ch" data-title="4 · Why N–N slips sideways">
+  <h2>4. Pushing N into N: why it always escapes sideways</h2>
+  <p class="lead">Drag the right magnet anywhere (it keeps its N facing left), then let it go. Released perfectly centred, it is pushed straight back. Released even slightly off-centre, it gets pushed sideways <i>and</i> twisted, and ends up swinging round so its S sticks to the other magnet's N.</p>
+  <div class="controls">
+    <button class="btn" id="c4-c">Release perfectly centred</button><button class="btn" id="c4-o">Release slightly off-centre</button><button class="btn" id="c4-r">Release where it is</button>
+  </div>
+  <div class="stage"><canvas id="cv4"></canvas></div>
+  <div class="say" id="c4-say"></div>
+  <p>It's not random and not a new force. The centred position is a hilltop: balanced, but any tiny offset grows, like a pencil on its tip. The offset comes from your hand never being perfectly centred. And there's a valley right next to the hilltop: turned round, N–S attract. So the magnet slides and twists "downhill" to it.</p>
+  <p class="real">Forces here use the simple pole model (each end acts like a small charge, push ∝ 1/distance²), which gives the right behaviour for magnets that aren't touching. A real magnet, pushed by hand, can also slide or roll on the table; the instability is the same.</p>
+</section>
+
+<!-- ============ 5. DOMAINS ============ -->
+<section class="ch" data-title="5 · Magnetising a needle">
+  <h2>5. Domains: magnetising a needle, and how magnets lose it</h2>
+  <p class="lead">An unmagnetised steel needle is already full of tiny magnetised patches ("domains"), but they point every which way and cancel. Stroking it with a magnet lines them up, and in hard steel they stay lined up. Heat, a hard knock, or a strong opposite field can scramble them again.</p>
+  <div class="controls">
+    <div class="seg" id="c5-mat"><button data-v="steel" class="on">Steel needle</button><button data-v="ndfeb">Neodymium magnet</button></div>
+    <button class="btn" id="c5-stroke">Stroke with a magnet →</button><button class="btn" id="c5-shock">Drop / hammer</button>
+    <label class="slider">Temperature <input id="c5-t" type="range" min="20" max="900" step="5" value="20"><b id="c5-tv">20 °C</b></label>
+  </div>
+  <div class="stage"><canvas id="cv5"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Net magnetism</span><b id="c5-m">0%</b></div>
+    <div class="ro"><span>Curie temperature (all order lost)</span><b id="c5-tc">770 °C</b></div>
+  </div>
+  <div class="say" id="c5-say"></div>
+  <p class="real">Real numbers: iron loses all magnetic order at 770 °C (its Curie temperature); neodymium magnets at about 310–370 °C, and common grades start losing strength for good above about 80 °C. Cooled again with no magnet nearby, domains re-form pointing randomly, so the magnetism doesn't come back by itself. A magnet never "runs out": spins don't wear out.</p>
+</section>
+
+<!-- ============ 6. EARTH ============ -->
+<section class="ch" data-title="6 · Why Earth is a magnet">
+  <h2>6. Earth is not a magnetised lump of iron. It's a generator.</h2>
+  <p class="lead">Earth's core is thousands of degrees, far above iron's 770 °C Curie temperature, so its iron cannot hold magnetism like a fridge magnet. Instead, the liquid iron outer core works like the generator in chapter 2, with no outside magnet needed. Step through how.</p>
+  <div class="controls"><div class="seg" id="c6-step"><button data-v="0" class="on">1 · Weak stray field</button><button data-v="1">2 · Moving iron cuts through it</button><button data-v="2">3 · Currents strengthen the field</button></div></div>
+  <div class="stage"><canvas id="cv6"></canvas></div>
+  <div class="say" id="c6-say"></div>
+  <ul class="notice">
+    <li><b>Remember chapter 1:</b> moving a neutral conductor with <i>no</i> field around does nothing. Swirling iron alone makes no magnetism. It needs some field to start with, even a weak stray one.</li>
+    <li><b>Then it feeds itself:</b> liquid iron moving through the field gets its electrons pushed (like Wire B), making currents; those currents make more field; Earth's rotation organises the flow into spirals, so the new field lines up with the old. A self-sustaining "geodynamo".</li>
+    <li><b>Not free either:</b> it runs on heat escaping from the core (the core slowly cooling and its inner part freezing solid). That heat is its turbine.</li>
+    <li><b>The naming twist:</b> a compass's N end points to geographic north, so the magnetic pole up there is actually an S pole (field lines go into it). Drag the compass to see.</li>
+  </ul>
+  <p class="real">The outer core is about 2,900–5,100 km down. The field is not perfectly steady: it drifts, and every few hundred thousand years on average it flips N and S completely. Rocks record those flips.</p>
+</section>
+
+<!-- ============ 7. METALS ============ -->
+<section class="ch" data-title="7 · Iron cheap, others rare?">
+  <h2>7. Why iron is cheap: and a correction about neodymium</h2>
+  <p class="lead">First the correction: the only elements that are magnets at room temperature are <b>iron, cobalt and nickel</b> (gadolinium just misses, at 20 °C). <b>Neodymium metal on its own is not magnetic at room temperature.</b> A "neodymium magnet" is Nd₂Fe₁₄B: by weight about 72% <b>iron</b>, 27% neodymium, 1% boron. Iron supplies most of the magnetism; neodymium's job is to lock the direction so hard that it won't flip. So your instinct was right: these metals were never really "the same category".</p>
+  <div class="controls"><div class="seg" id="c7-scale"><button data-v="log" class="on">Log scale</button><button data-v="lin">Linear scale</button></div></div>
+  <div id="c7-bars" class="stage" style="padding:12px 14px"></div>
+  <table>
+    <tr><th>Metal</th><th>Magnetic?</th><th>Why common or rare</th></tr>
+    <tr><td><b>Iron</b> (26)</td><td>Yes, strongly</td><td>The end point of energy-releasing fusion in stars (made as nickel-56, which decays to iron-56); exploding stars scatter huge amounts. 4th most common element in Earth's crust.</td></tr>
+    <tr><td><b>Nickel</b> (28)</td><td>Yes, weaker</td><td>Plenty in Earth overall, but it dissolves in molten iron, so most sank into the core when Earth was young.</td></tr>
+    <tr><td><b>Cobalt</b> (27)</td><td>Yes, survives the most heat (Curie ~1,115 °C)</td><td>Odd number of protons: stars make odd-numbered elements less than their even neighbours. Mostly mined as a by-product of copper and nickel.</td></tr>
+    <tr><td><b>Neodymium</b> (60)</td><td>No (only orders magnetically near −250 °C)</td><td>Heavier than iron, so made by slow neutron capture in ageing giant stars and by neutron-star collisions. About as common in the crust as copper, but spread thin and chemically mixed with other rare earths, so costly to separate.</td></tr>
+  </table>
+  <p class="real">Why only these few: magnetism needs atoms with unpaired electrons <i>and</i> a quantum effect that makes neighbouring atoms' spins point the same way. Most atoms with unpaired electrons have neighbours that prefer to point opposite. Being magnetic and being abundant are decided by completely separate physics, so iron being both is a lucky coincidence.</p>
+</section>
+
+<!-- ============ 8. BATTERY, SYLLABUS, CORRECTIONS ============ -->
+<section class="ch" data-title="8 · Battery, syllabus, corrections">
+  <h2>8. What a battery is, your syllabus, and what was wrong before</h2>
+  <h3>A battery in four lines</h3>
+  <ul class="notice">
+    <li>Two different materials (for example zinc and manganese dioxide in an AA cell) sit in a paste that lets <b>ions</b> (charged atoms) move but not electrons.</li>
+    <li>One material "wants" to give away electrons more than the other wants to keep them; that's chemistry: some arrangements of balls hold less energy than others.</li>
+    <li>With nothing connected, a few electrons pile up on one terminal until their push back stops the reaction. That standing push is the voltage (1.5 V for an AA cell).</li>
+    <li>Connect a wire and electrons can go round the outside while ions move through the paste inside. The reaction runs, releasing its stored energy into the circuit, until the materials are used up: a dead battery.</li>
+  </ul>
+  <h3>Is this in your syllabus?</h3>
+  <p>For silicon photonics you need: fields and charges (done), Maxwell's equations, light as an electromagnetic wave, how materials like silicon and glass slow light (their atoms' electron clouds getting stretched, like the plastic in the electricity lab), boundary conditions, and waveguide modes. Batteries, power stations and how fridge magnets are made aren't needed. Ferromagnetism also barely matters: silicon and glass are non-magnetic, and at optical frequencies even magnetic materials hardly respond magnetically. The one idea from this page you do need is chapter 1: moving charges and changing fields push charges. That's half of Maxwell's equations.</p>
+  <h3>What was wrong in the earlier page and text</h3>
+  <table>
+    <tr><th>Earlier claim</th><th>What's actually true</th></tr>
+    <tr><td>Neodymium listed alongside iron, nickel and cobalt as a magnetic metal</td><td>Neodymium metal is not magnetic at room temperature. Neodymium magnets are mostly iron; Nd locks the direction. Chapter 7.</td></tr>
+    <tr><td>Earth: "swirling rivers of conducting liquid metal carry massive electric currents"</td><td>A neutral conductor swirling with no field around carries no current (the same "zero" as the unpowered wire). It needs a starting field, then amplifies it by feedback, powered by the core's heat. Chapter 6.</td></tr>
+    <tr><td>Generator scope: the wave got bigger as you plugged in more load, and was tiny when unplugged</td><td>The voltage depends on speed and magnet strength, not on the load. Unplugged: full voltage, zero current. More load: same voltage, more current, harder brake. Chapter 2.</td></tr>
+    <tr><td>Side view of the magnet with the "edge current" drawn as a rectangle along the magnet's length, and tiny loops as circles</td><td>From the side, the loops are seen edge-on. The edge current runs round the magnet's axis: out of the screen on one side, into it on the other (⊙ / ⊗). Chapter 3.</td></tr>
+    <tr><td>"+ balloon feels 0 electric pull from the magnet"</td><td>A charged balloon is pulled slightly toward any piece of metal, magnet or not (it shifts the metal's electrons). The text's "nothing special near the North pole" was right; "zero pull" was not.</td></tr>
+    <tr><td>Iron needle starting to lose domains at 80 °C</td><td>80 °C is about where common neodymium magnets start losing strength. A steel needle survives much hotter; iron loses all order at 770 °C. Chapter 5.</td></tr>
+    <tr><td>Battery: "chemical pump moves electrons from one plate to the other" inside the battery</td><td>Inside the battery, ions move through the paste; electrons only travel through the outside wire.</td></tr>
+    <tr><td>"Detached kinks: 0.000000002 W" and "Circuit power 2,300 W" for a battery</td><td>Made-up numbers. A torch battery gives a few watts. The radiated power from house wiring is unmeasurably tiny, but that particular figure wasn't calculated from anything.</td></tr>
+    <tr><td>"At 50 Hz electrons jiggle about 2 micrometres"</td><td>Depends on the current: about 0.3 µm per amp in 1 mm² copper. 2 µm is right for roughly 10 A in thicker wire (a 2 kW heater), not in general.</td></tr>
+    <tr><td>Spin "is a tiny permanent loop of circulating current"</td><td>Good picture, not literally true: spin is a built-in quantum property that behaves like such a loop magnetically.</td></tr>
+    <tr><td>Iron "4 unpaired electrons", cobalt "3"</td><td>True for single atoms. In the metal, it's about 2.2 (iron) and 1.7 (cobalt) electrons' worth of magnetism per atom, because neighbouring atoms share electrons.</td></tr>
+  </table>
+  <h3>What the earlier text got right</h3>
+  <ul class="notice">
+    <li>Unpowered Wire A gives exactly zero, not "too weak". Shaking at 1 MHz still gives zero from A; Earth's field and the Stewart–Tolman effect would make tiny unrelated voltages.</li>
+    <li>Generators: the brake (Lenz's rule), exciters, permanent-magnet dynamos, 3,000 rpm for 50 Hz, smooth rotation instead of shaking.</li>
+    <li>N–N instability, poles in pairs, N/S naming from compasses, domains, Curie temperatures, crust abundances.</li>
+  </ul>
+  <h3>Sources</h3>
+  <ul class="notice">
+    <li><a href="https://en.wikipedia.org/wiki/Neodymium_magnet">Neodymium magnet (composition, Curie temperature, where the magnetism comes from)</a></li>
+    <li><a href="https://arxiv.org/abs/2301.02868">Crucial role of Fe in Nd₂Fe₁₄B (no lanthanide element is magnetic at room temperature)</a></li>
+    <li><a href="https://www.feynmanlectures.caltech.edu/II_17.html">Feynman Lectures Vol. II, ch. 17: the laws of induction (generators, Lenz)</a></li>
+    <li><a href="https://www.feynmanlectures.caltech.edu/II_36.html">Feynman Lectures Vol. II, ch. 36: ferromagnetism and domains</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dynamo_theory">Dynamo theory: how Earth's core makes its field</a></li>
+  </ul>
+</section>
+
+<div class="pager"><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button></div>
+</main>
+<style>.btn.on-t.on{background:var(--accent);border-color:var(--accent);color:#fff}</style>
+<script>
+(function(){
+'use strict';
+// ---------------------------------------------------------------- basics
+const COL={e:'#2f6fe4',p:'#d9473f',push:'#e8710a',vel:'#0f9d8a',mag:'#7a4fd0',hair:'#c9781a',grey:'#8a8880',gold:'#d99a00',cu:'#b8733a'};
+let FS=1;let INK='#1d1d1b',MUTED='#5f5e5a',LINE='#e3e1da',CARD='#ffffff',SOFT='#f1efe8';
+function readTheme(){const s=getComputedStyle(document.documentElement);INK=s.getPropertyValue('--ink').trim()||INK;MUTED=s.getPropertyValue('--muted').trim()||MUTED;LINE=s.getPropertyValue('--line').trim()||LINE;CARD=s.getPropertyValue('--card').trim()||CARD;SOFT=s.getPropertyValue('--soft').trim()||SOFT;}
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const TAU=Math.PI*2;
+function setupCanvas(cv,aspect,aspectM){
+  const css=cv.parentElement.clientWidth||600;
+  const mobile=css<620;
+  const W=Math.max(520,Math.min(css,940));
+  FS=mobile?1.3:1;
+  const scale=css/W;
+  const H=Math.round(W*(mobile?(aspectM||aspect):aspect));
+  const dpr=Math.min(window.devicePixelRatio||1,2.5);
+  cv.style.height=(H*scale)+'px';
+  cv.width=Math.round(css*dpr);cv.height=Math.round(H*scale*dpr);
+  const c=cv.getContext('2d');
+  c.setTransform(dpr*scale,0,0,dpr*scale,0,0);
+  return {c,W,H,scale};
+}
+function arrow(c,x1,y1,x2,y2,col,lw=2.5,head=10){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return;
+  const a=Math.atan2(dy,dx),h=Math.min(head,L*0.5);
+  c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=lw;c.lineCap='round';
+  c.beginPath();c.moveTo(x1,y1);c.lineTo(x2-Math.cos(a)*h*0.7,y2-Math.sin(a)*h*0.7);c.stroke();
+  c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));c.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));c.closePath();c.fill();c.restore();
+}
+function charge(c,x,y,r,sign,opt={}){
+  c.save();c.globalAlpha=opt.alpha==null?1:opt.alpha;
+  if(opt.halo){c.beginPath();c.arc(x,y,r+5,0,7);c.fillStyle=sign<0?'rgba(47,111,228,0.18)':'rgba(217,71,63,0.18)';c.fill();}
+  c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=sign<0?COL.e:COL.p;c.fill();
+  if(r>=5){c.strokeStyle='#fff';c.lineWidth=Math.max(1.3,r*0.22);c.lineCap='round';const s=r*0.48;c.beginPath();c.moveTo(x-s,y);c.lineTo(x+s,y);if(sign>0){c.moveTo(x,y-s);c.lineTo(x,y+s);}c.stroke();}
+  c.restore();
+}
+function txt(c,s,x,y,o={}){c.save();c.font=`${o.w||500} ${Math.round((o.size||16)*FS)}px system-ui,-apple-system,sans-serif`;c.fillStyle=o.color||INK;c.textAlign=o.align||'center';c.textBaseline='middle';c.globalAlpha=o.alpha==null?1:o.alpha;c.fillText(s,x,y);c.restore();}
+function band(c,x,y,w,h,stroke){c.save();c.fillStyle=LINE;c.globalAlpha=0.55;c.beginPath();c.roundRect(x,y-h/2,w,h,h/2);c.fill();c.globalAlpha=1;c.strokeStyle=stroke||COL.grey;c.lineWidth=1.2;c.stroke();c.restore();}
+function cross(c,x,y,r,col,alpha=1){c.save();c.globalAlpha=alpha;c.strokeStyle=col;c.lineWidth=1.6;c.beginPath();c.arc(x,y,r,0,7);c.stroke();const s=r*0.55;c.beginPath();c.moveTo(x-s,y-s);c.lineTo(x+s,y+s);c.moveTo(x+s,y-s);c.lineTo(x-s,y+s);c.stroke();c.restore();}
+function dotOut(c,x,y,r,col,alpha=1){c.save();c.globalAlpha=alpha;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=1.6;c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.beginPath();c.arc(x,y,r*0.3,0,7);c.fill();c.restore();}
+function seg(id,cb){const el=$(id);el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);}));const on=el.querySelector('.on');return on?on.dataset.v:null;}
+function slider(id,outId,f,cb){const s=$(id);const u=()=>{const v=parseFloat(s.value);if(outId)$(outId).textContent=f(v);if(cb)cb(v);};s.addEventListener('input',u);u();return ()=>parseFloat(s.value);}
+function toggle(id){const b=$(id);b.classList.add('on');b.addEventListener('click',()=>b.classList.toggle('on'));return ()=>b.classList.contains('on');}
+function bulb(c,x,y,glow,r=14){
+  glow=clamp(glow,0,1);
+  if(glow>0.02){const g=c.createRadialGradient(x,y,2,x,y,r*3.4);g.addColorStop(0,`rgba(255,190,40,${0.85*glow})`);g.addColorStop(1,'rgba(255,190,40,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r*3.4,0,7);c.fill();}
+  c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=glow>0.05?`rgba(255,205,70,${0.3+0.65*glow})`:CARD;c.fill();c.strokeStyle=COL.grey;c.lineWidth=1.5;c.stroke();
+  c.strokeStyle=glow>0.05?'#a34f00':COL.grey;c.lineWidth=1.6;c.beginPath();c.moveTo(x-r*0.55,y+r*0.3);c.lineTo(x-r*0.28,y-r*0.3);c.lineTo(x,y+r*0.3);c.lineTo(x+r*0.28,y-r*0.3);c.lineTo(x+r*0.55,y+r*0.3);c.stroke();
+}
+// field lines of a ball, drawn from where it was (and how it moved) when the signal left it
+function makeHistory(){return {h:[],rest:true};}
+function sampleH(H,tr){const h=H.h;const a0=h[0];
+  if(tr<=a0.t){if(H.rest)return {x:a0.x,y:a0.y,vx:0,vy:0};return {x:a0.x+a0.vx*(tr-a0.t),y:a0.y+a0.vy*(tr-a0.t),vx:a0.vx,vy:a0.vy};}
+  let lo=0,hi=h.length-1;if(tr>=h[hi].t)return h[hi];
+  while(hi-lo>1){const m=(lo+hi)>>1;if(h[m].t<=tr)lo=m;else hi=m;}
+  const a=h[lo],b=h[hi],f=(tr-a.t)/((b.t-a.t)||1);
+  return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,vx:a.vx+(b.vx-a.vx)*f,vy:a.vy+(b.vy-a.vy)*f};}
+function drawHairs(c,H,t,C,Rmax,n,r0,col,lw){
+  c.save();c.strokeStyle=col;c.lineWidth=lw;c.lineJoin='round';
+  for(let i=0;i<n;i++){const th=(i+0.5)/n*TAU,cs=Math.cos(th),sn=Math.sin(th);c.beginPath();
+    for(let r=r0;r<Rmax;r+=4){const s=sampleH(H,t-r/C);const px=s.x+s.vx*(r/C)+r*cs,py=s.y+s.vy*(r/C)+r*sn;if(r===r0)c.moveTo(px,py);else c.lineTo(px,py);}
+    c.stroke();}
+  c.restore();}
+const CH=[];
+// ---------------------------------------------------------------- page-2 helpers
+function viewOf(id){const k=(CH[cur].canvases||[]).findIndex(o=>o.id===id);return k>=0?views[k]:null;}
+function attachDrag(id,down,move,up){const cv=$(id);cv.style.touchAction='none';
+  const pos=(e,v)=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/v.scale,(e.clientY-r.top)/v.scale];};
+  cv.addEventListener('pointerdown',e=>{const v=viewOf(id);if(!v)return;const [x,y]=pos(e,v);if(down(x,y,v)){cv.setPointerCapture(e.pointerId);cv._drag=true;}});
+  cv.addEventListener('pointermove',e=>{if(!cv._drag)return;const v=viewOf(id);if(!v)return;const [x,y]=pos(e,v);move(x,y,v);});
+  const end=()=>{if(cv._drag){cv._drag=false;if(up)up();}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);}
+function fieldAt(poles,x,y){let bx=0,by=0;for(const p of poles){const dx=x-p.x,dy=y-p.y,r2=dx*dx+dy*dy+9,r3=r2*Math.sqrt(r2);bx+=p.q*dx/r3;by+=p.q*dy/r3;}return [bx,by];}
+function trace(poles,x,y,W,H){const pts=[[x,y]];for(let i=0;i<900;i++){const [bx,by]=fieldAt(poles,x,y),m=Math.hypot(bx,by)||1;x+=3*bx/m;y+=3*by/m;pts.push([x,y]);
+  if(x<-80||x>W+80||y<-80||y>H+80)break;let hit=false;for(const p of poles)if(p.q<0&&Math.hypot(x-p.x,y-p.y)<5)hit=true;if(hit)break;}return pts;}
+function drawLines(c,lines,col,alpha,lw=1.6){c.save();c.globalAlpha=alpha;c.strokeStyle=col;c.lineWidth=lw;lines.forEach(L=>{c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
+  const k=Math.floor(L.length*0.35);if(L.length>12){const a=L[k],b=L[k+2];arrow(c,a[0],a[1],b[0],b[1],col,lw,8);}});c.restore();}
+function compass(c,x,y,ang){c.save();c.beginPath();c.arc(x,y,19,0,7);c.fillStyle=CARD;c.fill();c.strokeStyle=INK;c.lineWidth=1.5;c.stroke();
+  c.translate(x,y);c.rotate(ang);c.beginPath();c.moveTo(15,0);c.lineTo(0,-4.5);c.lineTo(0,4.5);c.closePath();c.fillStyle=COL.p;c.fill();c.beginPath();c.moveTo(-15,0);c.lineTo(0,-4.5);c.lineTo(0,4.5);c.closePath();c.fillStyle=COL.grey;c.fill();c.restore();}
+function barMagnet(c,x,y,th,len,thk,leftIsN){c.save();c.translate(x,y);c.rotate(th);
+  c.fillStyle=leftIsN?COL.p:COL.e;c.fillRect(-len/2,-thk/2,len/2,thk);c.fillStyle=leftIsN?COL.e:COL.p;c.fillRect(0,-thk/2,len/2,thk);
+  c.fillStyle='#fff';c.font=`700 ${Math.round(15*FS)}px system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(leftIsN?'N':'S',-len/4,0);c.fillText(leftIsN?'S':'N',len/4,0);c.restore();}
+
+// ---------------------------------------------------------------- 0 · field vs feeling
+(function(){
+  const S={on:true,x:0.75,y:0.25,key:'',lines:[]};
+  seg('c0-cmp',v=>{S.on=v==='1';say();});
+  const say=()=>{$('c0-say').innerHTML=S.on?'<b>Compass in:</b> the compass needle is itself a tiny magnet, so it <i>feels</i> the field and swings to line up with it (red end along the arrows). Drag it around the magnet.':'<b>Compass out:</b> nothing is feeling anything now, but the magnet\'s field (the map) is exactly the same as before. It never needed the compass to exist.';};say();
+  attachDrag('cv0',(x,y,v)=>S.on&&Math.hypot(x-S.x*v.W,y-S.y*v.H)<40,(x,y,v)=>{S.x=clamp(x/v.W,0.04,0.96);S.y=clamp(y/v.H,0.06,0.94);});
+  CH.push({canvases:[{id:'cv0',a:0.6,am:0.95}],draw(dt,[v]){
+    const {c,W,H}=v;const cx=W/2,cy=H/2,half=80,thk=36;const poles=[{x:cx+half-12,y:cy,q:1},{x:cx-half+12,y:cy,q:-1}];
+    const key=W+'x'+H;if(S.key!==key){S.key=key;S.lines=[];for(let k=0;k<15;k++){const th=(-150+k*300/14)*Math.PI/180;if(Math.cos(th)<-0.2)continue;S.lines.push(trace(poles,poles[0].x+7*Math.cos(th),poles[0].y+7*Math.sin(th),W,H));}}
+    c.clearRect(0,0,W,H);drawLines(c,S.lines,COL.mag,0.75);
+    barMagnet(c,cx,cy,0,half*2,thk,false);
+    c.save();c.globalAlpha=0.9;arrow(c,cx-24,cy+thk/2+12,cx+24,cy+thk/2+12,COL.mag,1.6,7);c.restore();txt(c,'inside: S → N',cx,cy+thk/2+26,{size:12,color:COL.mag});
+    if(S.on){const px=S.x*W,py=S.y*H,[bx,by]=fieldAt(poles,px,py);compass(c,px,py,Math.atan2(by,bx));txt(c,'drag me',px,py-30,{size:12,color:MUTED});}
+  }});
+})();
+
+// ---------------------------------------------------------------- 1 · moving wires
+(function(){
+  const S={pw:false,y:0.4,prev:null,vy:0,shake:false,t:0,off:0,offA:0};
+  seg('c1-a',v=>{S.pw=v==='1';});
+  $('c1-shake').addEventListener('click',()=>{S.shake=!S.shake;$('c1-shake').textContent=S.shake?'Stop shaking':'Shake Wire B';});
+  attachDrag('cv1',(x,y,v)=>Math.abs(y-S.y*v.H)<40,(x,y,v)=>{S.shake=false;$('c1-shake').textContent='Shake Wire B';S.y=clamp(y/v.H,0.16,0.6);});
+  CH.push({canvases:[{id:'cv1',a:0.55,am:0.95}],draw(dt,[v]){
+    const {c,W,H}=v;S.t+=dt;if(S.shake)S.y=0.38+0.2*Math.sin(S.t*2.4);
+    const yA=H*0.8,yB=S.y*H,x0=30,x1=W-30;
+    if(S.prev==null)S.prev=yB;const raw=(yB-S.prev)/Math.max(dt,1e-3);S.prev=yB;S.vy+=(raw-S.vy)*Math.min(1,dt*10);
+    const d=yA-yB,Bm=S.pw?100/d:0,push=Bm*S.vy/100;
+    $('c1-b').textContent=S.pw?Bm.toFixed(2)+' (relative)':'0 (no field at all)';
+    $('c1-v').textContent=Math.abs(S.vy)<3?'still':(S.vy<0?'moving away':'moving toward A');
+    $('c1-p').textContent=Math.abs(push)<0.02?'0':(push<0?'← ':'→ ')+Math.abs(push).toFixed(2);
+    $('c1-say').innerHTML=!S.pw?'<b>Wire A unpowered:</b> every electron in A sits next to a matching proton and nothing flows along A, so A makes no magnetic field. Move B however fast you like: the push on B stays exactly 0.'
+      :Math.abs(S.vy)<3?'<b>Wire A powered, B still:</b> A\'s field (⊙, out of the screen above A) is there, but B isn\'t moving through it, so no push along B. Drag B.'
+      :`<b>Wire A powered, B ${S.vy<0?'moving away':'moving toward A'}:</b> B's electrons ride through A's field, so they get pushed along B (${push<0?'left':'right'}). That's a generator in its simplest form.`;
+    c.clearRect(0,0,W,H);
+    if(S.pw){for(let y=yA-36;y>H*0.08;y-=46)for(let x=x0+30+((y/46|0)%2)*30;x<x1-20;x+=60){const a=clamp(60/(yA-y),0.15,1);dotOut(c,x,y,6,COL.mag,a);}
+      for(let x=x0+30;x<x1-20;x+=60)cross(c,x,yA+30,6,COL.mag,0.8);}
+    band(c,x0,yA,x1-x0,22);band(c,x0,yB,x1-x0,22,Math.abs(push)>0.02?COL.vel:null);
+    if(S.pw)S.offA-=12*dt;S.off+=push*90*dt;
+    const span=x1-x0-20;
+    for(let k=0;k<span/26;k++){const xa=x0+10+(((k*26+S.offA)%span)+span)%span,xb=x0+10+(((k*26+S.off)%span)+span)%span;charge(c,x0+23+k*26,yA+6,4,1,{alpha:0.75});charge(c,xa,yA-5,4,-1);charge(c,x0+23+k*26,yB+6,4,1,{alpha:0.75});charge(c,xb,yB-5,4,-1);}
+    txt(c,S.pw?'Wire A: battery on, current →':'Wire A: no battery',x0,yA+(S.pw?50:28),{size:13,align:'left',color:MUTED});
+    txt(c,'Wire B: drag me up and down',x0,yB-24,{size:13,align:'left',color:MUTED});
+    if(Math.abs(push)>0.02){const L=clamp(Math.abs(push)*60,14,80)*Math.sign(push);arrow(c,W/2-L/2,yB-30,W/2+L/2,yB-30,COL.vel,3,10);txt(c,'push on electrons',W/2,yB-46,{size:12,color:COL.vel,w:600});}
+  }});
+})();
+
+// ---------------------------------------------------------------- 2 · generator
+(function(){
+  const S={load:0,drive:true,w:1,ph:0,Ein:0,Eout:0,hist:[],t:0,glow:0};
+  const LF=[0,0.12,1.6],RL=[Infinity,529,5.29];
+  seg('c2-load',v=>{S.load=+v;S.Ein=0;S.Eout=0;});seg('c2-drive',v=>{S.drive=v==='1';});
+  CH.push({canvases:[{id:'cv2',a:0.56,am:0.95},{id:'cv2b',a:0.26,am:0.45}],draw(dt,[v,g]){
+    const {c,W,H}=v;S.t+=dt;
+    if(S.drive)S.w+=(1-S.w)*Math.min(1,dt*1.5);else S.w=Math.max(0,S.w-(LF[S.load]*S.w+0.015)*dt);
+    S.ph+=S.w*TAU*0.5*dt;
+    const Vrms=230*S.w,I=S.load?Vrms/RL[S.load]:0,Pout=Vrms*I,Pin=S.drive?(Pout/0.98+50*S.w*S.w):0;
+    S.Ein+=Pin*dt;S.Eout+=Pout*dt;
+    const fmtE=e=>e>=1e6?(e/1e6).toFixed(2)+' MJ':e>=1e3?(e/1e3).toFixed(1)+' kJ':e.toFixed(0)+' J';
+    $('c2-rpm').textContent=Math.round(3000*S.w)+' rpm';$('c2-v').textContent=Vrms.toFixed(0)+' V';$('c2-i').textContent=I.toFixed(I<1?2:1)+' A';
+    $('c2-out').textContent=Pout>=1000?(Pout/1000).toFixed(1)+' kW':Pout.toFixed(0)+' W';$('c2-in').textContent=Pin>=1000?(Pin/1000).toFixed(1)+' kW':Pin.toFixed(0)+' W';
+    $('c2-e').textContent=fmtE(S.Ein)+' / '+fmtE(S.Eout);
+    $('c2-say').innerHTML=S.drive?(S.load===0?'<b>Unplugged:</b> full 230 V across the coil ends, but no current, so no brake. The turbine only fights friction.'
+      :S.load===1?'<b>100 W bulb:</b> a small current flows, which brakes the rotor a little. The turbine must now supply a bit over 100 W extra.'
+      :'<b>10 kW of heaters:</b> big current, strong brake (red arrow). The turbine must push about 10 kW harder to keep the speed up. Same voltage, much more fuel.')
+      :(S.load===0?'<b>Turbine off, unplugged:</b> only friction slows the rotor, so it coasts for a long time.':'<b>Turbine off:</b> the load keeps drawing current, the current brakes the rotor, and the rotor\'s stored spin energy pours into the load until it stops. '+(S.load===2?'With heaters, that takes about a second.':'With one bulb, it takes a while.'));
+    c.clearRect(0,0,W,H);
+    const cx=W*0.3,cy=H*0.5,R=Math.min(H*0.3,110);
+    // stator coils
+    const vv=S.w*Math.sin(S.ph),ii=S.load?vv:0;
+    [-1,1].forEach(sd=>{c.save();c.fillStyle=SOFT;c.strokeStyle=COL.cu;c.lineWidth=3;c.beginPath();c.roundRect(cx+sd*(R+18)-14,cy-R*0.55,28,R*1.1,6);c.fill();c.stroke();
+      for(let k=0;k<6;k++){const yy=cy-R*0.45+k*R*0.18;c.beginPath();c.moveTo(cx+sd*(R+18)-14,yy);c.lineTo(cx+sd*(R+18)+14,yy+6);c.stroke();}c.restore();});
+    // rotor
+    barMagnet(c,cx,cy,S.ph,R*1.7,R*0.42,false);c.beginPath();c.arc(cx,cy,7,0,7);c.fillStyle=INK;c.fill();
+    // drive & brake arcs
+    const ar=R+48;
+    if(S.drive){c.save();c.strokeStyle=COL.vel;c.lineWidth=4;c.beginPath();c.arc(cx,cy,ar,-2.2,-1.2);c.stroke();c.restore();arrow(c,cx+ar*Math.cos(-1.25),cy+ar*Math.sin(-1.25),cx+ar*Math.cos(-1.05),cy+ar*Math.sin(-1.05),COL.vel,4,11);txt(c,'turbine push',cx,cy-ar-16,{size:12,color:COL.vel,w:600});}
+    const br=LF[S.load]*S.w;if(br>0.01){const span=clamp(br,0.15,1.2);c.save();c.strokeStyle=COL.p;c.lineWidth=2+3*Math.min(1,br);c.beginPath();c.arc(cx,cy,ar,1.0,1.0+span);c.stroke();c.restore();arrow(c,cx+ar*Math.cos(1.05),cy+ar*Math.sin(1.05),cx+ar*Math.cos(0.9),cy+ar*Math.sin(0.9),COL.p,4,11);txt(c,'magnetic brake',cx,cy+ar+16,{size:12,color:COL.p,w:600});}
+    // load
+    const lx=W*0.78,ly=cy;c.save();c.strokeStyle=COL.cu;c.lineWidth=3;c.beginPath();c.moveTo(cx+R+32,cy-R*0.3);c.lineTo(lx,cy-R*0.3);c.lineTo(lx,ly-16);c.moveTo(cx+R+32,cy+R*0.3);c.lineTo(lx,cy+R*0.3);c.lineTo(lx,ly+16);c.stroke();c.restore();
+    S.glow+=((S.load?S.w*S.w:0)-S.glow)*Math.min(1,dt*5);
+    if(S.load===0){c.save();c.fillStyle=CARD;c.strokeStyle=INK;c.lineWidth=1.5;c.beginPath();c.roundRect(lx-22,ly-14,44,28,6);c.fill();c.stroke();c.restore();txt(c,'open',lx,ly,{size:12,color:MUTED});}
+    else if(S.load===1)bulb(c,lx,ly,S.glow,16);
+    else{c.save();c.strokeStyle=`rgb(${Math.round(120+135*S.glow)},${Math.round(80+20*S.glow)},40)`;c.lineWidth=4;c.beginPath();for(let k=0;k<=8;k++){const yy=ly-16+k*4;c.lineTo(lx+(k%2?12:-12),yy);}c.stroke();c.restore();txt(c,'heaters',lx,ly+34,{size:12,color:MUTED});}
+    // graph
+    S.hist.push({t:S.t,v:vv,i:ii});while(S.hist.length&&S.hist[0].t<S.t-6)S.hist.shift();
+    const {c:b,W:W2,H:H2}=g;b.clearRect(0,0,W2,H2);const x0=70,x1=W2-12,ym=H2/2,am=H2*0.38,X=t=>x1-(S.t-t)/6*(x1-x0);
+    b.strokeStyle=LINE;b.lineWidth=1;b.beginPath();b.moveTo(x0,ym);b.lineTo(x1,ym);b.stroke();
+    b.lineWidth=2.2;b.strokeStyle=COL.e;b.beginPath();S.hist.forEach((q,k)=>{const px=X(q.t),py=ym-am*q.v;k?b.lineTo(px,py):b.moveTo(px,py);});b.stroke();
+    b.strokeStyle=COL.vel;b.setLineDash([5,3]);b.beginPath();S.hist.forEach((q,k)=>{const px=X(q.t),py=ym-am*0.8*q.i;k?b.lineTo(px,py):b.moveTo(px,py);});b.stroke();b.setLineDash([]);
+    txt(b,'voltage',x0-6,ym-14,{size:12,align:'right',color:COL.e,w:600});txt(b,'current',x0-6,ym+14,{size:12,align:'right',color:COL.vel,w:600});
+    txt(b,S.load?`current curve scaled: peak ${(I*1.414).toFixed(S.load===1?2:0)} A`:'current = 0 (nothing plugged in)',(x0+x1)/2,H2-10,{size:11,color:MUTED});
+  }});
+})();
+
+// ---------------------------------------------------------------- 3 · loops & pairs
+(function(){
+  const S={view:'tiny',pieces:1,t:0};
+  seg('c3-view',v=>{S.view=v;});
+  $('c3-cut').addEventListener('click',()=>{S.pieces=Math.min(4,S.pieces*2);});$('c3-reset').addEventListener('click',()=>{S.pieces=1;});
+  function loopDots(c,x0,y0,x1,y1,ph,n,col,r){const w=x1-x0,h=y1-y0,P=2*(w+h);for(let k=0;k<n;k++){let s=((k/n+ph)%1)*P;let x,y;
+      if(s<h){x=x1;y=y1-s;}else if((s-=h)<w){x=x1-s;y=y0;}else if((s-=w)<h){x=x0;y=y0+s;}else{s-=h;x=x0+s;y=y1;}
+      c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=col;c.fill();}}
+  function loopArrows(c,x0,y0,x1,y1,col,lw){const mx=(x0+x1)/2,my=(y0+y1)/2;arrow(c,x1,my+6,x1,my-6,col,lw,7);arrow(c,mx+6,y0,mx-6,y0,col,lw,7);arrow(c,x0,my-6,x0,my+6,col,lw,7);arrow(c,mx-6,y1,mx+6,y1,col,lw,7);}
+  CH.push({canvases:[{id:'cv3',a:0.5,am:1.05}],draw(dt,[v]){
+    const {c,W,H}=v;S.t+=dt;c.clearRect(0,0,W,H);const mobile=H/W>0.8;
+    // face view
+    const fs=mobile?Math.min(W*0.5,H*0.34):Math.min(H*0.62,W*0.34),fcx=mobile?W/2:W*0.24,fcy=mobile?H*0.27:H*0.52,fx0=fcx-fs/2,fy0=fcy-fs/2,n=4,cell=fs/n;
+    txt(c,'end face (looking at the N end)',fcx,fy0-16,{size:13,color:MUTED,w:600});
+    c.save();c.fillStyle=SOFT;c.strokeStyle=LINE;c.fillRect(fx0,fy0,fs,fs);c.strokeRect(fx0,fy0,fs,fs);c.restore();
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a0=fx0+i*cell+7,b0=fy0+j*cell+7,a1=a0+cell-14,b1=b0+cell-14;
+      c.save();c.globalAlpha=S.view==='tiny'?1:0.25;c.strokeStyle=COL.e;c.lineWidth=1.2;c.strokeRect(a0,b0,a1-a0,b1-b0);loopArrows(c,a0,b0,a1,b1,COL.e,1.4);loopDots(c,a0,b0,a1,b1,S.t*0.25,3,COL.e,2.2);c.restore();}
+    if(S.view==='tiny'){const bx=fx0+cell,by=fy0+cell*1.5;c.save();c.strokeStyle=COL.push;c.lineWidth=2;c.beginPath();c.ellipse(bx,by,10,cell*0.42,0,0,7);c.stroke();c.restore();txt(c,'↑↓ cancel',bx,fy0+fs+16,{size:12,color:COL.push,w:600});}
+    else{c.save();c.strokeStyle=COL.vel;c.lineWidth=3.5;c.strokeRect(fx0,fy0,fs,fs);c.restore();loopArrows(c,fx0,fy0,fx0+fs,fy0+fs,COL.vel,3.5);loopDots(c,fx0,fy0,fx0+fs,fy0+fs,S.t*0.08,10,COL.vel,3.4);txt(c,'one edge current, anticlockwise = N face',fcx,fy0+fs+16,{size:12,color:COL.vel,w:600});}
+    // side view
+    const sx0=mobile?W*0.08:W*0.5,sx1=mobile?W*0.92:W*0.97,scy=mobile?H*0.74:H*0.52,th=mobile?H*0.12:H*0.3,gap=16,p=S.pieces,pw=(sx1-sx0-gap*(p-1))/p;
+    txt(c,'side view',(sx0+sx1)/2,scy-th/2-34,{size:13,color:MUTED,w:600});
+    for(let k=0;k<p;k++){const a=sx0+k*(pw+gap);c.save();c.fillStyle='rgba(47,111,228,0.14)';c.fillRect(a,scy-th/2,pw/2,th);c.fillStyle='rgba(217,71,63,0.14)';c.fillRect(a+pw/2,scy-th/2,pw/2,th);c.strokeStyle=INK;c.lineWidth=1.3;c.strokeRect(a,scy-th/2,pw,th);c.restore();
+      const m=Math.max(1,Math.floor(pw/26));for(let q=0;q<m;q++){const xx=a+(q+0.5)*pw/m;dotOut(c,xx,scy-th/2-11,5.5,COL.vel);cross(c,xx,scy+th/2+11,5.5,COL.vel);}
+      txt(c,'S',a+12,scy,{size:15,w:700,color:COL.e});txt(c,'N',a+pw-12,scy,{size:15,w:700,color:COL.p});
+      if(pw>60)arrow(c,a+pw*0.3,scy,a+pw*0.7,scy,COL.mag,2,8);}
+    txt(c,p===1?'⊙ out of screen on top, ⊗ in at the bottom':`${p} pieces: every piece has its own edge current, N and S`,(sx0+sx1)/2,scy+th/2+34,{size:12,color:MUTED});
+  }});
+})();
+
+// ---------------------------------------------------------------- 4 · N-N slip
+(function(){
+  const S={x:null,y:null,th:0,vx:0,vy:0,om:0,free:false,stuck:false,drag:false,W:0,H:0,why:'start'};
+  const len=140,thk=34,K=2.5e6,Iner=0.4*70*70;
+  function fixedPoles(W,H){const fx=W*0.3,fy=H/2;return [{x:fx-len/2+10,y:fy,q:-1},{x:fx+len/2-10,y:fy,q:1}];}
+  function movPoles(){const c=Math.cos(S.th),s=Math.sin(S.th),d=len/2-10;return [{x:S.x-c*d,y:S.y-s*d,q:1},{x:S.x+c*d,y:S.y+s*d,q:-1}];}
+  function reset(W,H,dy){S.x=W*0.3+len+36;S.y=H/2+dy;S.th=0;S.vx=S.vy=S.om=0;S.stuck=false;}
+  const rel=(dy,why)=>()=>{const v=viewOf('cv4');if(!v)return;if(dy!==null)reset(v.W,v.H,dy);S.free=true;S.stuck=false;S.why=why;};
+  $('c4-c').addEventListener('click',rel(0,'centred'));$('c4-o').addEventListener('click',rel(4,'off'));$('c4-r').addEventListener('click',rel(null,'here'));
+  attachDrag('cv4',(x,y)=>{if(S.x!=null&&Math.hypot(x-S.x,y-S.y)<70){S.drag=true;S.free=false;S.stuck=false;S.th=0;S.why='drag';return true;}return false;},(x,y,v)=>{S.x=clamp(x,v.W*0.3+len*0.9,v.W-len/2);S.y=clamp(y,40,v.H-40);},()=>{S.drag=false;});
+  function forces(fp){let Fx=0,Fy=0,T=0;const mp=movPoles();for(const a of mp){for(const b of fp){let dx=a.x-b.x,dy=a.y-b.y,r2=Math.max(144,dx*dx+dy*dy),r=Math.sqrt(r2),f=K*a.q*b.q/r2;const fx=f*dx/r,fy=f*dy/r;Fx+=fx;Fy+=fy;T+=(a.x-S.x)*fy-(a.y-S.y)*fx;}}return [Fx,Fy,T];}
+  CH.push({canvases:[{id:'cv4',a:0.55,am:0.95}],draw(dt,[v]){
+    const {c,W,H}=v;if(S.x==null||S.W!==W||S.H!==H){S.W=W;S.H=H;reset(W,H,0);}
+    const fp=fixedPoles(W,H),fx=W*0.3,fy=H/2;
+    if(S.free){for(let k=0;k<4;k++){const h=dt/4;const [Fx,Fy,T]=forces(fp);S.vx+=(Fx-0.7*S.vx)*h;S.vy+=(Fy-0.7*S.vy)*h;S.om+=(T/Iner-1.4*S.om)*h;S.x+=S.vx*h;S.y+=S.vy*h;S.th+=S.om*h;
+      const d=Math.hypot(S.x-fx,S.y-fy);if(d<len*0.8){const ux=(S.x-fx)/d,uy=(S.y-fy)/d;S.x=fx+ux*len*0.8;S.y=fy+uy*len*0.8;const vn=S.vx*ux+S.vy*uy;if(vn<0){S.vx-=vn*ux;S.vy-=vn*uy;}}
+      const xr=Math.min(W-len/2,fx+len*2.3);if(S.x<len/2||S.x>xr){S.x=clamp(S.x,len/2,xr);S.vx=-0.3*S.vx;}if(S.y<30||S.y>H-30){S.y=clamp(S.y,30,H-30);S.vy=-0.3*S.vy;}
+      const mp=movPoles();for(const a of mp)for(const b of fp)if(a.q*b.q<0&&Math.hypot(a.x-b.x,a.y-b.y)<20){S.free=false;S.stuck=true;S.vx=S.vy=S.om=0;}}}
+    c.clearRect(0,0,W,H);
+    barMagnet(c,fx,fy,0,len,thk,false);txt(c,'fixed',fx,fy+thk/2+16,{size:12,color:MUTED});
+    barMagnet(c,S.x,S.y,S.th,len,thk,true);
+    if(!S.stuck){const [Fx,Fy,T]=forces(fp);const m=Math.hypot(Fx,Fy),L=Math.min(90,m*0.15);if(L>6)arrow(c,S.x,S.y,S.x+Fx/m*L,S.y+Fy/m*L,COL.push,3,10);
+      if(Math.abs(T)>800){const s=Math.sign(T);c.save();c.strokeStyle=COL.mag;c.lineWidth=2.5;c.beginPath();c.arc(S.x,S.y,thk+18,-0.9,0.9,false);c.stroke();c.restore();const a2=s>0?0.9:-0.9,a1=s>0?0.7:-0.7;arrow(c,S.x+(thk+18)*Math.cos(a1),S.y+(thk+18)*Math.sin(a1),S.x+(thk+18)*Math.cos(a2),S.y+(thk+18)*Math.sin(a2),COL.mag,2.5,9);}}
+    txt(c,S.drag?'drag, then press a release button':'orange = push, purple = twist',W/2,18,{size:12,color:MUTED});
+    $('c4-say').innerHTML=S.stuck?'<b>Snapped:</b> it slid and swung round until its S end met the fixed magnet\'s N end. That\'s the "downhill" position.'
+      :S.why==='centred'?'<b>Released perfectly centred:</b> the push is exactly straight back, with no twist, so it just slides away. In the real world nothing is ever perfectly centred, so this almost never happens.'
+      :S.why==='off'?'<b>Released 4 px off-centre:</b> now the push has a sideways part and a twist (purple). The offset grows: it slips out sideways and turns.'
+      :'<b>Drag the magnet</b> close to the fixed one, slightly above or below the centre line, and release it.';
+  }});
+})();
+
+// ---------------------------------------------------------------- 5 · domains
+(function(){
+  const MAT={steel:{T0:150,Tc:770,shock:0.4,name:'steel needle'},ndfeb:{T0:80,Tc:330,shock:0.1,name:'neodymium magnet'}};
+  const NX=12,NY=3;const S={mat:'steel',T:20,doms:[],sweep:-1};
+  const scramble=()=>{S.doms=[];for(let i=0;i<NX*NY;i++){const a=Math.random()*TAU;S.doms.push({a,t:a});}};scramble();
+  seg('c5-mat',v=>{S.mat=v;scramble();$('c5-tc').textContent=v==='steel'?'770 °C':'~310–370 °C';});
+  slider('c5-t','c5-tv',v=>v+' °C',v=>{S.T=v;});
+  $('c5-stroke').addEventListener('click',()=>{S.sweep=0;});
+  $('c5-shock').addEventListener('click',()=>{const f=MAT[S.mat].shock;S.doms.forEach(d=>{if(Math.random()<f)d.t=Math.random()*TAU;});S.kick=0.4;});
+  CH.push({canvases:[{id:'cv5',a:0.42,am:0.8}],draw(dt,[v]){
+    const {c,W,H}=v;const M=MAT[S.mat],para=S.T>=M.Tc;
+    if(S.sweep>=0){S.sweep+=dt/1.5;S.doms.forEach((d,i)=>{if((i%NX)/NX<S.sweep&&!para)d.t=(Math.random()-0.5)*0.35;});if(S.sweep>1.1)S.sweep=-1;}
+    const rate=S.T<M.T0?0:1.2*Math.pow(Math.min(1,(S.T-M.T0)/(M.Tc-M.T0)),2);
+    S.doms.forEach(d=>{if(para)d.t=Math.random()*TAU;else if(Math.random()<rate*dt)d.t+=(Math.random()-0.5)*Math.PI*1.6;let dd=d.t-d.a;dd=Math.atan2(Math.sin(dd),Math.cos(dd));d.a+=dd*Math.min(1,dt*(para?20:6));});
+    let sc=0;S.doms.forEach(d=>sc+=Math.cos(d.a));const net=para?0:Math.abs(sc/S.doms.length);
+    $('c5-m').textContent=Math.round(net*100)+'%';
+    $('c5-say').innerHTML=para?`<b>Above the Curie temperature:</b> the atoms shake so hard that neighbouring spins can't stay lined up. There are no domains at all, just disorder. Net magnetism 0.`
+      :rate>0.05?`<b>Hot:</b> random shaking flips some domains. The ${M.name} is losing magnetism, and it won't come back on cooling.`
+      :net>0.7?`<b>Magnetised:</b> the domains point the same way. They stay that way because tiny flaws in the ${M.name}'s crystal pin the walls between domains.`
+      :'<b>Unmagnetised:</b> each patch is fully magnetised, but they point in random directions and cancel. Press "stroke".';
+    c.clearRect(0,0,W,H);
+    const kx=(S.kick||0)>0?Math.sin(performance.now()/12)*6*S.kick:0;if(S.kick>0)S.kick=Math.max(0,S.kick-dt);
+    const nx0=W*0.06+kx,nx1=W*0.88+kx,ny0=H*0.38,ny1=H*0.86,cw=(nx1-nx0)/NX,ch=(ny1-ny0)/NY;
+    const heat=clamp((S.T-20)/(M.Tc),0,1.2);
+    c.save();c.fillStyle=heat>0.1?`rgba(232,113,10,${Math.min(0.3,heat*0.3)})`:SOFT;c.strokeStyle=INK;c.lineWidth=1.5;c.beginPath();c.moveTo(nx0,ny0);c.lineTo(nx1,ny0);c.lineTo(nx1+W*0.08,(ny0+ny1)/2);c.lineTo(nx1,ny1);c.lineTo(nx0,ny1);c.closePath();c.fill();c.stroke();c.restore();
+    S.doms.forEach((d,i)=>{const cx=nx0+((i%NX)+0.5)*cw,cy=ny0+(Math.floor(i/NX)+0.5)*ch,L=Math.min(cw,ch)*0.36;const al=Math.cos(d.a)>0.8;
+      c.save();c.strokeStyle=LINE;c.strokeRect(nx0+(i%NX)*cw,ny0+Math.floor(i/NX)*ch,cw,ch);c.restore();
+      arrow(c,cx-Math.cos(d.a)*L,cy-Math.sin(d.a)*L,cx+Math.cos(d.a)*L,cy+Math.sin(d.a)*L,para?COL.grey:al?COL.vel:INK,para?1.2:2.2,7);});
+    if(S.sweep>=0){const mx=nx0+S.sweep*(nx1-nx0);barMagnet(c,mx,ny0-28,0,90,26,false);}
+  }});
+})();
+
+// ---------------------------------------------------------------- 6 · Earth
+(function(){
+  const S={step:0,x:0.82,y:0.3,key:'',lines:[],t:0};
+  const says=['<b>Step 1:</b> start with only a weak stray field passing through the core (in Earth\'s early history it could have come from the young Sun, or leftover magnetism in rocks). Liquid iron alone, with no field, would do nothing.',
+    '<b>Step 2:</b> heat escaping from the core keeps the liquid iron churning, and Earth\'s spin twists the flow into spirals. Moving iron cuts through the field lines, so its electrons are pushed sideways: currents flow, exactly like Wire B in chapter 1.',
+    '<b>Step 3:</b> those currents circle the core (⊙ on one side, ⊗ on the other) and make their own field, lined up with the old one. A stronger field makes stronger currents, which make a stronger field... until it settles at today\'s strength. A self-running generator, fuelled by the core\'s heat.'];
+  seg('c6-step',v=>{S.step=+v;$('c6-say').innerHTML=says[S.step];});$('c6-say').innerHTML=says[0];
+  attachDrag('cv6',(x,y,v)=>Math.hypot(x-S.x*v.W,y-S.y*v.H)<40,(x,y,v)=>{S.x=clamp(x/v.W,0.05,0.95);S.y=clamp(y/v.H,0.06,0.94);});
+  CH.push({canvases:[{id:'cv6',a:0.62,am:1.0}],draw(dt,[v]){
+    const {c,W,H}=v;S.t+=dt;const cx=W/2,cy=H/2,er=Math.min(H*0.3,W*0.27);const poles=[{x:cx,y:cy+er*0.12,q:1},{x:cx,y:cy-er*0.12,q:-1}];
+    const key=W+'x'+H;if(S.key!==key){S.key=key;S.lines=[];for(let k=0;k<18;k++){const th=k/18*TAU+0.09;if(Math.sin(th)<-0.8)continue;S.lines.push(trace(poles,poles[0].x+6*Math.cos(th),poles[0].y+6*Math.sin(th),W,H));}}
+    c.clearRect(0,0,W,H);
+    c.beginPath();c.arc(cx,cy,er,0,7);c.fillStyle='rgba(47,111,228,0.10)';c.fill();c.strokeStyle=COL.e;c.lineWidth=1.5;c.stroke();
+    c.beginPath();c.arc(cx,cy,er*0.55,0,7);c.fillStyle='rgba(232,113,10,0.18)';c.fill();c.strokeStyle=COL.push;c.lineWidth=1.2;c.stroke();
+    c.beginPath();c.arc(cx,cy,er*0.19,0,7);c.fillStyle='rgba(217,154,0,0.5)';c.fill();
+    drawLines(c,S.lines,COL.mag,[0.18,0.4,0.95][S.step],[1.1,1.4,1.9][S.step]);
+    if(S.step>=1)for(let k=0;k<8;k++){const a=k/8*TAU+S.t*0.6,r=er*0.37;const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);arrow(c,x,y,x-Math.sin(a)*12,y+Math.cos(a)*12,COL.push,2,6);}
+    if(S.step>=2){c.save();c.strokeStyle=COL.vel;c.lineWidth=2;c.beginPath();c.ellipse(cx,cy,er*0.47,er*0.1,0,0,7);c.stroke();c.restore();cross(c,cx-er*0.47,cy,7,COL.vel);dotOut(c,cx+er*0.47,cy,7,COL.vel);}
+    txt(c,'geographic North (magnetically an S pole)',cx,cy-er-14,{size:12,color:MUTED,w:600});txt(c,'geographic South',cx,cy+er+14,{size:12,color:MUTED,w:600});
+    txt(c,'liquid iron outer core',cx+er*0.55+6,cy+er*0.55,{size:11,align:'left',color:COL.push});
+    const px=S.x*W,py=S.y*H,[bx,by]=fieldAt(poles,px,py);compass(c,px,py,Math.atan2(by,bx));txt(c,'drag me',px,py-30,{size:12,color:MUTED});
+  }});
+})();
+
+// ---------------------------------------------------------------- 7 · metals (HTML bars)
+(function(){
+  const EL=[['Iron (Fe)',5.63,COL.e],['Nickel (Ni)',0.0084,COL.vel],['Neodymium (Nd)',0.0042,COL.mag],['Copper (Cu), for comparison',0.006,COL.grey],['Cobalt (Co)',0.0025,COL.push]];
+  let mode='log';
+  const render=()=>{$('c7-bars').innerHTML=EL.map(([n,p,col])=>{const w=mode==='log'?(Math.log10(p)+3)/(Math.log10(10)+3)*100:p/5.63*100;
+    return `<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${n}</span><b>${p}% of crust</b></div><div style="height:12px;background:var(--soft);border-radius:6px;overflow:hidden"><div style="height:100%;width:${Math.max(0.6,w).toFixed(1)}%;background:${col}"></div></div></div>`;}).join('')+`<div style="font-size:13px;color:var(--muted);margin-top:6px">${mode==='log'?'Log scale: each step is ×10.':'Linear scale: iron is about 700 times more common than nickel.'}</div>`;};
+  seg('c7-scale',v=>{mode=v;render();});render();
+  CH.push({canvases:[],draw(){}});
+})();
+// 8 · text
+CH.push({canvases:[],draw(){}});
+
+// ---------------------------------------------------------------- navigation + loop
+const secs=[...document.querySelectorAll('section.ch')];const rail=$('rail');let cur=0;let views=[];
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.title;b.addEventListener('click',()=>go(i));rail.appendChild(b);});
+function layout(){readTheme();views=(CH[cur].canvases||[]).map(o=>setupCanvas($(o.id),o.a,o.am));}
+function go(i){cur=clamp(i,0,secs.length-1);secs.forEach((s,k)=>s.classList.toggle('on',k===cur));[...rail.children].forEach((b,k)=>{b.classList.toggle('on',k===cur);if(k===cur)b.scrollIntoView({block:'nearest',inline:'center'});});
+  $('prev').disabled=cur===0;$('next').disabled=cur===secs.length-1;history.replaceState(null,'','#'+cur);layout();window.scrollTo({top:0});}
+$('prev').addEventListener('click',()=>go(cur-1));$('next').addEventListener('click',()=>go(cur+1));
+window.addEventListener('resize',()=>layout());
+if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>layout());
+let lastT=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+  if(views.length===CH[cur].canvases.length){try{CH[cur].draw(dt,views);}catch(err){console.error(err);}}
+  requestAnimationFrame(loop);}
+const h0=parseInt((location.hash||'#0').slice(1),10);go(isNaN(h0)?0:h0);requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
