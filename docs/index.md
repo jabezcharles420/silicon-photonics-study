@@ -290,4 +290,7 @@ hide:
 !!! example "Interactive lab"
     [Magnetism from hairs](interactive/magnetism-lab.html): curl and divergence, the pancake, kinks, why moving charges feel magnetism, two wires, magnets and how energy reaches a lamp, all as animations you can play with.
 
+!!! example "Interactive lab"
+    [Electricity from balls and hairs](interactive/electricity-lab.html): push vs flow, why the bulb lights instantly, where energy really travels, why 50 Hz barely radiates, the surface-charge trick, energy, DC and AC.
+
 <p class="fineprint">Personal study notes; not affiliated with the authors or publishers of the books and papers.</p>
