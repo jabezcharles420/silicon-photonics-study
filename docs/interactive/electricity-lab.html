@@ -67,16 +67,18 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
 <!-- ============ 0. WHAT IS ELECTRICITY ============ -->
 <section class="ch" data-title="0 · What is electricity?">
   <h2>0. Electricity and light are the same hairs doing different things</h2>
-  <p class="lead">There is only one actor: charged balls with hairs. What the balls are doing decides what we call it. Pick a mode and watch the hairs.</p>
+  <p class="lead">There is only one actor: charged balls with hairs. Every ball's hairs have two parts: the part that <b>rides along</b> with the ball (attached hairs), and the <b>kinks</b> that break off and fly away whenever the ball's motion changes. What we call "electricity", "magnetism" or "light" depends on which part matters. Pick a mode and watch the hairs.</p>
   <div class="controls"><div class="seg" id="c0-mode">
     <button data-v="still" class="on">Ball sits still</button><button data-v="steady">Ball slides steadily</button><button data-v="shake">Ball is shaken</button>
-  </div></div>
+  </div>
+  <div class="seg" id="c0-frame"><button data-v="lab" class="on">Watch from the lab</button><button data-v="ride">Ride along with the ball</button></div></div>
   <div class="stage"><canvas id="cv0"></canvas></div>
   <div class="say" id="c0-say"></div>
   <table>
     <tr><th>What the balls do</th><th>What the hairs do</th><th>Everyday name</th></tr>
     <tr><td>Sit still (extra or missing electrons)</td><td>Stick straight out, push other balls</td><td>Static electricity, voltage</td></tr>
-    <tr><td>Slide along steadily (in a wire)</td><td>Ride along with the balls; moving hairs push other <i>moving</i> balls sideways</td><td>Electric current, magnetism</td></tr>
+    <tr><td>Slide along steadily</td><td>Ride along with the ball, squashed toward its sides (pancake). Seen by someone the ball is moving past, the moving hairs also push other <i>moving</i> balls sideways: that sideways part is the magnetic field. Riding along with the ball, there's none.</td><td>Magnetism (depends who's watching)</td></tr>
+    <tr><td>Billions of balls drifting together in a neutral wire</td><td>Their electric pushes cancel against the protons; the magnetic leftover survives; their attached hairs between two wires guide energy to the bulb</td><td>Electric current, circuit electricity</td></tr>
     <tr><td>Speed up, slow down, wiggle</td><td>Get a bend (kink) that flies off at the speed of light</td><td>Radio, Wi-Fi, light, X-rays</td></tr>
   </table>
   <h3>So who decided "electricity" and "light" are different things?</h3>
@@ -88,8 +90,16 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
     <li><b>1865:</b> Maxwell wrote the rules for the hairs and found they allow a ripple that travels at exactly the measured speed of light. Conclusion: light <i>is</i> a ripple in the electric and magnetic hairs.</li>
     <li><b>1887:</b> Hertz made such ripples with sparks in his lab, at radio frequencies. Radio was born.</li>
   </ul>
+  <h3>"But I learned magnetism only exists in relation to something else"</h3>
+  <p>Both ideas are true, and they fit together. Try "Ball slides steadily" and switch between <b>Watch from the lab</b> and <b>Ride along with the ball</b>:</p>
+  <ul class="notice">
+    <li><b>Riding along:</b> the ball is still. Plain straight hairs. No magnetic field at all.</li>
+    <li><b>From the lab:</b> the very same hairs are moving past you, squashed into a pancake, and they now also carry a magnetic part (purple ⊗ ⊙). A magnetometer in the lab next to an electron beam really measures it.</li>
+    <li>So the magnetic field doesn't need a second <i>object</i>. It needs a second <i>viewpoint</i>: whether it's there depends on who's measuring. What needs a second object is <b>feeling</b> a magnetic push: only a charge that is itself moving in your view feels it.</li>
+    <li>Why the rod-and-electron story felt "relational": a neutral wire has equal + and − balls, so their huge electric pushes cancel exactly. That leaves the tiny magnetic part (about v²/c² of the electric push) as the only thing you can notice. For two lone electrons, the electric push swamps the magnetic one completely.</li>
+  </ul>
   <p>"Electricity" stayed an everyday umbrella word for several different things: the charges themselves, how fast they move (current), how hard they are pushed (voltage), and the energy delivered. Light is a fourth behaviour of the very same hairs. Different names, one physics.</p>
-  <p class="real">In the "shaken" mode the kink is drawn with the real rule: every point on a hair shows where the ball was, and how it was moving, at the moment a signal travelling at light speed would have had to leave it to reach that point.</p>
+  <p class="real">Physics names: attached hairs = the "velocity field" (falls off as 1/distance²); kinks = the "acceleration" or "radiation field" (falls off only as 1/distance, which is why only kinks can carry energy away to infinity). Steady mode is drawn at 0.6 c so the pancake is visible. In the "shaken" mode the kink is drawn with the real rule: every point on a hair shows where the ball was, and how it was moving, at the moment a signal travelling at light speed would have had to leave it to reach that point.</p>
 </section>
 
 <!-- ============ 1. PUSH VS SPEED ============ -->
@@ -185,13 +195,51 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
     <li><b>Opposite partner.</b> Every live wire has a neutral wire a few mm away carrying the opposite current. Their kinks are equal and opposite, so far away they cancel almost perfectly. Try the "pair" button.</li>
     <li><b>Wave far too long.</b> One 50 Hz wave is 6,000 km long. A good antenna is about half a wave long; your wiring is a millionth of that.</li>
   </ul>
+  <h3>How small? Real numbers</h3>
+  <ul class="notice">
+    <li>1 A at 50 Hz in 1 mm² copper: each electron wiggles about 0.24 µm and its biggest acceleration is about 0.02 m/s², roughly 400 times gentler than gravity.</li>
+    <li>Radiated power grows as acceleration² (the Larmor rule). Treat 1 m of that wire as an antenna and it radiates about 10⁻¹¹ W, while the same metre heats up by about 10⁻² W. Heat beats radiation a billion to one, and that's before the live/neutral cancellation, which makes the radiation hundreds of billions of times smaller again.</li>
+    <li>Even a big 50 Hz power line carrying 1,000 A radiates only around milliwatts, against hundreds of megawatts carried.</li>
+    <li>Raise the frequency and the same wires become a decent antenna: around tens of MHz, metre-long wiring radiates well. Same balls, same hairs; only which part wins has changed.</li>
+  </ul>
   <p>So the energy stays <b>guided</b> between the two wires, like light staying inside one of your silicon waveguides instead of leaking out. The guided energy is still the same kind of thing (electric hairs + magnetic swirls moving at near light speed); it just has two wires to follow.</p>
   <p class="real">In the animation the 50 Hz kink is drawn about a trillion times steeper than reality, and all four frequencies are slowed down to similar visible speeds. The dashed circle marks the "near zone", inside which the hairs mostly just sway along with the ball.</p>
 </section>
 
-<!-- ============ 5. SURFACE CHARGE ============ -->
-<section class="ch" data-title="5 · Surface-charge trick">
-  <h2>5. How electrons know to turn a corner: they pile up and push themselves round</h2>
+<!-- ============ 5. KINKS EVERYWHERE ============ -->
+<section class="ch" data-title="5 · Kinks everywhere: why they cancel">
+  <h2>5. Real electrons accelerate all the time. Why doesn't every wire glow like a radio?</h2>
+  <p class="lead">You're right: electrons in a wire turn corners, circle round loops, wiggle in AC and crash into atoms. Every one of those is an acceleration, and every acceleration makes a kink. What decides whether we see "light" is whether the kinks from many electrons <b>add up</b> or <b>cancel out</b>.</p>
+  <div class="controls">
+    <div class="seg" id="c5r-n"><button data-v="0" class="on">1 electron</button><button data-v="1">2</button><button data-v="2">3</button><button data-v="3">4</button><button data-v="4">8</button><button data-v="5">Smooth current</button></div>
+    <div class="seg" id="c5r-a"><button data-v="0" class="on">Evenly spaced</button><button data-v="1">Random spots</button></div>
+  </div>
+  <div class="stage"><canvas id="cv5r"></canvas></div>
+  <div class="readouts">
+    <div class="ro"><span>Kink power sent out, vs 1 electron</span><b id="c5r-p">×1</b></div>
+    <div class="ro"><span>Why</span><b id="c5r-w">…</b></div>
+  </div>
+  <div class="say" id="c5r-say"></div>
+  <h3>Watch the kinks cancel</h3>
+  <p class="lead">Same idea in your hairs picture: a ring of balls circling. Each ball's own kink (thin lines) is drawn from its own motion. The thick line is the sum, what an antenna far away would actually receive.</p>
+  <div class="controls"><div class="seg" id="c5r-m"><button data-v="1" class="on">1 ball</button><button data-v="2">2 balls</button><button data-v="4">4 balls</button><button data-v="12">12 balls</button></div></div>
+  <div class="stage"><canvas id="cv5s"></canvas></div>
+  <h3>The five cases</h3>
+  <table>
+    <tr><th>Situation</th><th>Kinks?</th><th>What happens to them</th><th>What we see</th></tr>
+    <tr><td><b>Steady DC</b> (corners, loops, two wires attracting)</td><td>Yes, from every electron</td><td>About 10²³ evenly spread electrons: each kink is wiped out by its neighbours'. The overall hair pattern never changes, so there's no news to send.</td><td>No radiation; only attached hairs (circuit electricity)</td></tr>
+    <tr><td><b>50 Hz AC</b></td><td>Yes, tiny</td><td>Very gentle; live and neutral cancel; wave 6,000 km long</td><td>Radiation about a billionth of the heating or less (chapter 4)</td></tr>
+    <tr><td><b>Thermal jiggling</b> (electrons crashing into atoms)</td><td>Yes, violent</td><td>Random timing, so they don't cancel: their powers add up</td><td>Warm wires glow faintly in infrared; a hot filament glows visibly; the same jiggling is the "hiss" in electronics (Johnson noise)</td></tr>
+    <tr><td><b>Antenna, laser, Wi-Fi</b></td><td>Yes, strong</td><td>Electrons pushed in step over a region about half a wavelength long, so kinks add up</td><td>Radio waves, light</td></tr>
+    <tr><td><b>Switching on or off</b></td><td>Yes, sudden</td><td>The pattern changes in nanoseconds: no time to cancel</td><td>A brief burst of radio: the "click" on an AM radio</td></tr>
+  </table>
+  <p><b>So "electricity vs light" is not two different things.</b> It's one field with two parts. Circuit electricity is the attached part (it dominates when kinks are tiny or cancel). Light is the kink part (it dominates when kinks are strong and add up). Your silicon-photonic chips sit fully on the light side: at 1.55 µm the waveguide is about the size of the wavelength, and its job is to keep the light attached to the guide, exactly like two wires guide 50 Hz energy. A sharp bend that spoils that is a "bend loss": kinks escaping.</p>
+  <p class="real">The ring result: for N electrons evenly spaced on a circle moving at speed v, the radiated power falls as (v/c)^(2N+2). In copper, v/c is about 10⁻¹⁰ and N about 10²³: a number with about 2×10²⁴ zeros after the decimal point. With electrons at random spots instead, the power is N times one electron's, which is why order matters. (Kirk McDonald, "Why doesn't a steady current loop radiate?", Princeton; Jackson, Classical Electrodynamics, problem 14.24.) The plot uses v = 0.3 c so the bars are readable. A fine print: the "attached vs kink" split is an excellent rule of thumb, not a perfect identity: the clean statement is that only the part falling as 1/distance carries energy away.</p>
+</section>
+
+<!-- ============ 6. SURFACE CHARGE ============ -->
+<section class="ch" data-title="6 · Surface-charge trick">
+  <h2>6. How electrons know to turn a corner: they pile up and push themselves round</h2>
   <p class="lead">The battery's push, on its own, points in straight lines; it doesn't know the wire bends. So at first electrons head straight into the wall. They can't leave the metal, so a few pile up on the outer wall. Those piled-up balls push the next electrons away from the wall, round the bend. Slide the "pile" up, or press "let it settle" and watch it build itself.</p>
   <div class="controls">
     <label class="slider">Pile on outer wall <input id="c5-k" type="range" min="0" max="100" step="1" value="0"><b id="c5-kv">0%</b></label>
@@ -212,8 +260,8 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
 </section>
 
 <!-- ============ 6. ENERGY, DC, AC ============ -->
-<section class="ch" data-title="6 · Energy, DC & AC">
-  <h2>6. What energy is, and what DC and AC really mean</h2>
+<section class="ch" data-title="7 · Energy, DC & AC">
+  <h2>7. What energy is, and what DC and AC really mean</h2>
   <h3>Energy, in one sentence</h3>
   <p class="lead"><b>Energy is the ability to push something through a distance or to heat it up.</b> It is a number that never appears or disappears; it only moves from one place to another and changes form.</p>
   <table>
@@ -228,7 +276,7 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
   <h3>DC and AC</h3>
   <ul class="notice">
     <li><b>DC (direct current):</b> the push always points the same way. The + wire stays +. Electrons crawl steadily one way round the loop. Batteries, solar panels, phone chips.</li>
-    <li><b>AC (alternating current):</b> the push flips direction back and forth, 50 times a second in India. The + wire becomes − and back again. Electrons just wiggle in place; they never travel from the power station to you.</li>
+    <li><b>AC (alternating current):</b> the push flips direction back and forth, 50 times a second in India. The + wire becomes − and back again. Electrons just wiggle in place; they never travel from the power station to you. Wiggling is accelerating, so they do make kinks, but at 50 Hz those are tiny and cancel (chapters 4 and 5); the energy you use travels in the attached hairs.</li>
   </ul>
   <div class="controls"><div class="seg" id="c6-mode"><button data-v="dc" class="on">DC (battery)</button><button data-v="ac">AC (wall socket, slowed down)</button></div></div>
   <div class="stage"><canvas id="cv6"></canvas></div>
@@ -248,11 +296,11 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
 </section>
 
 <!-- ============ 7. CORRECTIONS ============ -->
-<section class="ch" data-title="7 · What was wrong before">
-  <h2>7. What was wrong in the earlier page and text</h2>
+<section class="ch" data-title="8 · What was wrong before">
+  <h2>8. What was wrong in the earlier page and text</h2>
   <table>
     <tr><th>Earlier claim</th><th>What's actually true</th></tr>
-    <tr><td>Energy arrow label: "E (↓) × B (⊙) = energy into bulb"</td><td>Down × out-of-screen points <i>left</i>, away from the bulb. Between the wires B points <b>into</b> the screen (⊗); down × into = right, into the bulb. Fixed in chapters 3 and 6.</td></tr>
+    <tr><td>Energy arrow label: "E (↓) × B (⊙) = energy into bulb"</td><td>Down × out-of-screen points <i>left</i>, away from the bulb. Between the wires B points <b>into</b> the screen (⊗); down × into = right, into the bulb. Fixed in chapters 3 and 7.</td></tr>
     <tr><td>DC animation: electrons in the + wire moving away from the battery, in the − wire moving toward it</td><td>Backwards. Electrons leave the − terminal and return to the + terminal. Fixed.</td></tr>
     <tr><td>Opening the switch made the electrons slow down and stop</td><td>They keep zig-zagging at ~1,600 km/s. Only the slow average crawl stops. Fixed in chapter 1.</td></tr>
     <tr><td>"Electrons zip around at roughly 1,000 km/s due to heat"</td><td>About 1,600 km/s in copper, and mostly quantum, not heat: it barely changes when the metal is cooled.</td></tr>
@@ -262,8 +310,11 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
     <tr><td>"Work in: F × 0.07 mm, work out: F × 0.07 mm"</td><td>0.07 mm/s is a speed, not a distance. The real point: same force × same distance at both ends of a full tube or taut chain. Chapter 2.</td></tr>
     <tr><td>Bicycle: "the rear wheel responds the instant you push"</td><td>Almost instantly, not instantly: in a chain the message travels at the speed of sound in steel. In a wire it travels via the hairs, close to light speed.</td></tr>
     <tr><td>A 20 Ω wire labelled "Copper"</td><td>A metre of ordinary copper house wire is about 0.02 Ω. 20 Ω is more like a heater element.</td></tr>
-    <tr><td>AC energy arrows got brighter as |sin|</td><td>Power goes as sin² (push × flow, both following sin). Fixed in chapter 6.</td></tr>
+    <tr><td>AC energy arrows got brighter as |sin|</td><td>Power goes as sin² (push × flow, both following sin). Fixed in chapter 7.</td></tr>
     <tr><td>"Radiated power ∝ f⁴" stated for everything</td><td>Depends on the shape: for a fixed current, a short single wire goes as f², a small loop as f⁴. Both mean "rises steeply with frequency".</td></tr>
+    <tr><td>This page's first version: "ball slides steadily = electric current, magnetism", with purple swirls drawn round one ball</td><td>Over-simplified. One steadily moving ball's magnetic field exists only for observers it moves past (try "ride along" in chapter 0). Circuit current is billions of balls drifting together in a neutral wire. Fixed in chapter 0.</td></tr>
+    <tr><td>This page's first version: real electrons drawn as if steady currents had no kinks</td><td>Every accelerating electron makes kinks, in DC and AC alike. In steady currents they cancel; in AC they're tiny; thermal ones add up as infrared glow. New chapter 5.</td></tr>
+    <tr><td>"Electricity and light are different things"</td><td>Same field: attached part vs kink part. Which one dominates is a matter of degree (size of acceleration, cancellation, wire size vs wavelength). Chapters 0, 4, 5.</td></tr>
     <tr><td>Corner-steering timings "0.5 ns, 2 ns"</td><td>Made up. The settling time is roughly how long light takes to cross the circuit.</td></tr>
   </table>
   <h3>What the earlier text got right</h3>
@@ -278,6 +329,10 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
     <li><a href="https://www.feynmanlectures.caltech.edu/II_27.html">Feynman Lectures Vol. II, ch. 27: field energy and energy flow</a></li>
     <li><a href="https://matterandinteractions.org/wp-content/uploads/2016/07/circuit.pdf">Chabay &amp; Sherwood: a unified treatment of electrostatics and circuits</a></li>
     <li><a href="https://arxiv.org/pdf/1803.02594">"The Electron in the Maze": how much surface charge turns a current round a corner</a></li>
+    <li><a href="http://kirkmcd.princeton.edu/examples/steadycurrent.pdf">Kirk McDonald: Why doesn't a steady current loop radiate?</a></li>
+    <li><a href="https://www.feynmanlectures.caltech.edu/II_13.html">Feynman Lectures Vol. II, ch. 13 §13-6: magnetism and relativity</a></li>
+    <li><a href="https://galileoandeinstein.phys.virginia.edu/Elec_Mag/2022_Lectures/EM_66_Radiation_Accelerating_Charge.html">University of Virginia notes: Purcell's kink picture of radiation</a></li>
+    <li><a href="https://arxiv.org/pdf/1701.04878">Radiation from two-wire transmission lines (arXiv)</a></li>
     <li><a href="http://hyperphysics.phy-astr.gsu.edu/hbase/electric/ohmmic.html">HyperPhysics: electrons in copper (drift vs random speed)</a></li>
   </ul>
 </section>
@@ -354,24 +409,35 @@ const CH=[];
 
 // ---------------------------------------------------------------- 0 · what is electricity
 (function(){
-  const C=170;const S={mode:'still',t:0,H:makeHistory(),x:null};
+  const C=170;const S={mode:'still',frame:'lab',t:0,H:makeHistory(),x:null,bg:0};
   const says={
-    still:'<b>Sitting still:</b> the hairs stick straight out in every direction and stay put. Another ball nearby gets pushed or pulled. This is "static" electricity, and the strength of this push is what voltage measures.',
-    steady:'<b>Sliding steadily:</b> the hairs simply ride along with the ball, still straight. But because the hairs are moving, they push sideways on other <i>moving</i> balls. That extra sideways push is magnetism (purple swirl symbols). A wire carrying current is billions of balls doing this.',
-    shake:'<b>Shaken:</b> each change of speed puts a bend in the hairs, and the bend races outward at the speed of light. Far from the ball, those travelling bends are light (or radio, or Wi-Fi, depending on how fast you shake). Same hairs, same ball.'};
-  const setSay=()=>{$('c0-say').innerHTML=says[S.mode];};
-  seg('c0-mode',v=>{S.mode=v;S.t=0;S.H=makeHistory();S.x=null;setSay();});setSay();
+    still:'<b>Sitting still:</b> straight hairs pointing out evenly. They push other balls. This is "static" electricity; the strength of this push is what voltage measures. No magnetism, no kinks.',
+    steadylab:'<b>Sliding steadily, seen from the lab:</b> the same hairs ride along with the ball, squashed toward its sides (the pancake). Because they are moving past you, they also have a magnetic part (purple: ⊗ above, ⊙ below), which pushes sideways on other balls that are moving too. No kinks: a constant speed is not news.',
+    steadyride:'<b>Riding along with the ball:</b> now the ball is still and the lab slides past (grey dots). Plain straight hairs, no pancake, and no magnetic field. Same ball, same hairs: whether it "has" magnetism depends on who is watching.',
+    shake:'<b>Shaken:</b> every change of speed puts a kink in the hairs, and the kink races outward at the speed of light. Close in, the hairs still mostly ride along with the ball (the attached part); far out, the travelling kinks are light or radio (the kink part). Both parts are always there; which one matters depends on how hard and how fast you shake.'};
+  const setSay=()=>{$('c0-say').innerHTML=S.mode==='steady'?says['steady'+S.frame]:says[S.mode]+(S.frame==='ride'&&S.mode==='shake'?' (The "ride along" view is only for steady sliding: you can\'t ride along with a shaken ball without being shaken yourself.)':'');};
+  seg('c0-mode',v=>{S.mode=v;S.t=0;S.H=makeHistory();S.x=null;setSay();});
+  seg('c0-frame',v=>{S.frame=v;S.x=null;setSay();});setSay();
   CH.push({canvases:[{id:'cv0',a:0.6,am:0.95}],draw(dt,[v]){
-    const {c,W,H}=v;S.t+=dt;const cx=W/2,cy=H/2;let x=cx,y=cy,vx=0,vy=0;
-    if(S.mode==='steady'){const sp=0.3*C;if(S.x==null||S.x>W*0.78){S.x=W*0.22;S.H=makeHistory();S.H.rest=false;}S.x+=sp*dt;x=S.x;vx=sp;}
-    else if(S.mode==='shake'){const w=TAU*0.9,A=22;y=cy+A*Math.sin(w*S.t);vy=A*w*Math.cos(w*S.t);}
-    const Hh=S.H.h;Hh.push({t:S.t,x,y,vx,vy});const Rmax=Math.hypot(W,H)*0.55;while(Hh.length>2&&Hh[1].t<S.t-Rmax/C-0.3)Hh.shift();
+    const {c,W,H}=v;S.t+=dt;const cx=W/2,cy=H/2,Rmax=Math.hypot(W,H)*0.55;
     c.clearRect(0,0,W,H);
+    if(S.mode==='steady'){
+      const beta=0.6,g=1/Math.sqrt(1-beta*beta),sp=beta*C;let x=cx;
+      if(S.frame==='lab'){if(S.x==null||S.x>W*0.8)S.x=W*0.2;S.x+=sp*dt;x=S.x;}
+      else{S.bg=(S.bg+sp*dt)%40;c.save();c.fillStyle=COL.grey;c.globalAlpha=0.5;for(let gx=-S.bg;gx<W+40;gx+=40)for(let gy=20;gy<H;gy+=40){c.beginPath();c.arc(gx,gy,1.8,0,7);c.fill();}c.restore();}
+      c.save();c.strokeStyle=COL.hair;c.lineWidth=1.7;
+      for(let i=0;i<22;i++){const th=(i+0.5)/22*TAU,t2=S.frame==='lab'?Math.atan2(g*Math.sin(th),Math.cos(th)):th;c.beginPath();c.moveTo(x+12*Math.cos(t2),cy+12*Math.sin(t2));c.lineTo(x+Rmax*Math.cos(t2),cy+Rmax*Math.sin(t2));c.stroke();}
+      c.restore();
+      if(S.frame==='lab'){cross(c,x,cy-48,9,COL.mag);cross(c,x-38,cy-36,7,COL.mag,0.6);cross(c,x+38,cy-36,7,COL.mag,0.6);dotOut(c,x,cy+48,9,COL.mag);dotOut(c,x-38,cy+36,7,COL.mag,0.6);dotOut(c,x+38,cy+36,7,COL.mag,0.6);arrow(c,x+16,cy,x+46,cy,COL.vel,2.5,9);}
+      charge(c,x,cy,10,-1,{halo:true});
+      txt(c,S.frame==='lab'?'seen from the lab: pancake + magnetic part':'riding along: plain hairs, no magnetism',W/2,20,{size:14,color:MUTED});
+      return;}
+    let x=cx,y=cy,vx=0,vy=0;
+    if(S.mode==='shake'){const w=TAU*0.9,A=22;y=cy+A*Math.sin(w*S.t);vy=A*w*Math.cos(w*S.t);}
+    const Hh=S.H.h;Hh.push({t:S.t,x,y,vx,vy});while(Hh.length>2&&Hh[1].t<S.t-Rmax/C-0.3)Hh.shift();
     drawHairs(c,S.H,S.t,C,Rmax,22,12,COL.hair,1.7);
-    if(S.mode==='steady'){cross(c,x,y-48,9,COL.mag);cross(c,x-38,y-36,7,COL.mag,0.6);cross(c,x+38,y-36,7,COL.mag,0.6);dotOut(c,x,y+48,9,COL.mag);dotOut(c,x-38,y+36,7,COL.mag,0.6);dotOut(c,x+38,y+36,7,COL.mag,0.6);
-      arrow(c,x+16,y,x+46,y,COL.vel,2.5,9);}
     charge(c,x,y,10,-1,{halo:true});
-    txt(c,S.mode==='still'?'static hairs':S.mode==='steady'?'moving hairs → magnetism':'kinks fly out at light speed',W/2,20,{size:14,color:MUTED});
+    txt(c,S.mode==='still'?'static hairs: no magnetism, no kinks':'attached hairs near the ball, kinks flying out',W/2,20,{size:14,color:MUTED});
   }});
 })();
 
@@ -518,7 +584,61 @@ function drawCircuit(c,W,H,o){
   }});
 })();
 
-// ---------------------------------------------------------------- 5 · surface-charge trick
+// ---------------------------------------------------------------- 5 · kinks everywhere
+(function(){
+  const NS=[1,2,3,4,8,Infinity],VC=0.3;const S={i:0,rand:false,t:0,ph:[],rip:[],em:0,m:1,t2:0,hist:[]};
+  const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+  const sci=r=>{const e=Math.floor(Math.log10(r)),m=r/Math.pow(10,e);return '×'+m.toFixed(1)+'×10'+String(e).split('').map(ch=>SUP[ch]).join('');};
+  function rel(i,rand){const n=NS[i];if(n===Infinity)return rand?Infinity:0;return rand?n:Math.pow(VC,2*n-2);}
+  const fmtRel=r=>r===Infinity?'huge (adds up)':r===0?'0 (cancels completely)':r>=0.01?'×'+(+r.toPrecision(2)):sci(r);
+  function setPh(){const n=NS[S.i];S.ph=[];if(n===Infinity)return;for(let k=0;k<n;k++)S.ph.push(S.rand?Math.random()*TAU:k/n*TAU);}
+  function upd(){const n=NS[S.i],r=rel(S.i,S.rand);$('c5r-p').textContent=fmtRel(r);$('c5r-w').textContent=n===1?'nothing to cancel it':S.rand?'random: powers add':'evenly spread: kinks cancel';
+    $('c5r-say').innerHTML=n===1?'<b>One electron going round a circle:</b> it is always accelerating (turning), so it sends out kinks continuously, like a lighthouse beam sweeping round. Nothing cancels them.'
+      :S.rand?(n===Infinity?'<b>Huge numbers of electrons at random spots, jiggling at random times:</b> the kinks never line up to cancel, so the powers add up. This is thermal jiggling: why a warm wire glows faintly in infrared and a hot filament glows visibly.':`<b>${n} electrons at random spots:</b> their kinks don't line up to cancel, so the powers simply add: about ${n} times one electron.`)
+      :n===Infinity?'<b>A smooth, steady current:</b> the charge pattern never changes at all, so there is no news to send: the kinks cancel completely. This is DC in a wire, even going round corners and loops, and two wires pulling on each other.'
+      :`<b>${n} electrons evenly spaced:</b> each one's kink is almost cancelled by the others'. At this speed every extra electron makes the leftover about 11 times weaker.`;}
+  seg('c5r-n',v=>{S.i=+v;S.rip=[];setPh();upd();});seg('c5r-a',v=>{S.rand=v==='1';S.rip=[];setPh();upd();});
+  seg('c5r-m',v=>{S.m=+v;S.hist=[];});setPh();upd();
+  CH.push({canvases:[{id:'cv5r',a:0.5,am:0.95},{id:'cv5s',a:0.42,am:0.85}],draw(dt,[v,v2]){
+    const {c,W,H}=v;S.t+=dt;const mob=H/W>0.8;
+    const cx=mob?W/2:W*0.27,cy=mob?H*0.3:H/2,R=mob?Math.min(W,H)*0.11:Math.min(H*0.18,W*0.11),Rmax=mob?H*0.3:Math.hypot(W*0.3,H/2),om=1.4;
+    const r=rel(S.i,S.rand),b=r===Infinity?1:r===0?0:clamp(1+Math.log10(r)/8,0,1);
+    c.clearRect(0,0,W,H);
+    S.em+=dt;if(S.em>0.4){S.em=0;if(b>0.01)S.rip.push(R);}
+    S.rip=S.rip.map(q=>q+110*dt).filter(q=>q<Rmax);
+    c.save();c.strokeStyle=COL.hair;c.lineWidth=3;S.rip.forEach(q=>{c.globalAlpha=b*(1-q/Rmax);c.beginPath();c.arc(cx,cy,q,0,TAU);c.stroke();});c.restore();
+    c.save();c.strokeStyle=LINE;c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,R,0,TAU);c.stroke();c.restore();
+    const n=NS[S.i];
+    if(n===Infinity){if(S.rand){for(let k=0;k<60;k++){const a=Math.random()*TAU,rr=R*(0.6+Math.random()*0.8);charge(c,cx+rr*Math.cos(a),cy+rr*Math.sin(a),3,-1);}}
+      else{c.save();c.strokeStyle=COL.e;c.lineWidth=6;c.setLineDash([6,6]);c.lineDashOffset=-S.t*R*om;c.beginPath();c.arc(cx,cy,R,0,TAU);c.stroke();c.restore();}}
+    else S.ph.forEach(p=>{const a=p+om*S.t;charge(c,cx+R*Math.cos(a),cy+R*Math.sin(a),7,-1);});
+    txt(c,'kinks flying out',cx,cy+R+(mob?Rmax*0.55:Rmax*0.62),{size:12,color:COL.hair,w:600,alpha:b>0.05?1:0.4});
+    // bars
+    const bx0=mob?W*0.12:W*0.58,bx1=mob?W*0.92:W*0.96,by0=mob?H*0.64:H*0.16,bh=mob?H*0.045:H*0.1,lab=['1','2','3','4','8','smooth'];
+    txt(c,'kink power vs one electron (log scale)',(bx0+bx1)/2,by0-16,{size:12,color:MUTED,w:600});
+    for(let k=0;k<6;k++){const rk=rel(k,S.rand),f=rk===Infinity?1:rk===0?0:clamp((8+Math.log10(rk))/9,0,1),y=by0+k*bh*1.35;
+      txt(c,lab[k],bx0+20,y+bh/2,{size:12,align:'right',color:k===S.i?INK:MUTED,w:k===S.i?700:500});
+      c.save();c.fillStyle=SOFT;c.fillRect(bx0+28,y,bx1-bx0-28,bh);c.fillStyle=k===S.i?COL.hair:COL.grey;c.globalAlpha=k===S.i?1:0.5;c.fillRect(bx0+28,y,(bx1-bx0-28)*f,bh);c.restore();
+      txt(c,fmtRel(rk),bx1-4,y+bh/2,{size:11,align:'right',color:INK});}
+    // ---- sum of kinks at a far antenna
+    {const {c:d,W:W2,H:H2}=v2;d.clearRect(0,0,W2,H2);S.t2+=dt;const m=S.m,beta=0.15,w=1.6,mob2=H2/W2>0.7;
+      const rx=mob2?W2*0.2:W2*0.14,ry=H2/2,rr=Math.min(H2*0.28,W2*0.1);
+      d.save();d.strokeStyle=LINE;d.lineWidth=1.5;d.beginPath();d.arc(rx,ry,rr,0,TAU);d.stroke();d.restore();
+      for(let k=0;k<m;k++){const a=k/m*TAU+w*S.t2;charge(d,rx+rr*Math.cos(a),ry+rr*Math.sin(a),m>8?4:6,-1);}
+      txt(d,'antenna far away →',rx,ry+rr+20,{size:12,color:MUTED});
+      const Y=(t,k)=>{const p0=w*t+k/m*TAU;let ps=p0;for(let it=0;it<6;it++)ps=p0+beta*Math.cos(ps);return Math.sin(ps);};const hh=0.01;const sig=k=>-(Y(S.t2+hh,k)-2*Y(S.t2,k)+Y(S.t2-hh,k))/(hh*hh*w*w)/1.45;
+      let sum=0;const one=[];for(let k=0;k<m;k++){const s1=sig(k);one.push(s1);sum+=s1;}
+      S.hist.push({t:S.t2,one,sum});while(S.hist.length&&S.hist[0].t<S.t2-4)S.hist.shift();
+      const x0=mob2?W2*0.4:W2*0.3,x1=W2-14,ym=H2/2,am=H2*0.32,X=t=>x1-(S.t2-t)/4*(x1-x0);
+      d.strokeStyle=LINE;d.lineWidth=1;d.beginPath();d.moveTo(x0,ym);d.lineTo(x1,ym);d.stroke();
+      for(let k=0;k<Math.min(m,12);k++){d.save();d.globalAlpha=m>4?0.25:0.45;d.strokeStyle=COL.e;d.lineWidth=1.2;d.beginPath();S.hist.forEach((q,j)=>{const px=X(q.t),py=ym-am*q.one[k];j?d.lineTo(px,py):d.moveTo(px,py);});d.stroke();d.restore();}
+      d.save();d.strokeStyle=COL.hair;d.lineWidth=3.5;d.beginPath();S.hist.forEach((q,j)=>{const px=X(q.t),py=ym-am*q.sum;j?d.lineTo(px,py):d.moveTo(px,py);});d.stroke();d.restore();
+      txt(d,'thin blue: each ball\'s own kink   thick orange: what arrives (the sum)',(x0+x1)/2,14,{size:12,color:MUTED});
+      txt(d,m===1?'one ball: nothing to cancel':m===2?'two balls: half cancelled':m===4?'four balls: almost all cancelled':'twelve balls: flat. Copper has ~10²³',(x0+x1)/2,H2-12,{size:12,color:COL.hair,w:600});}
+  }});
+})();
+
+// ---------------------------------------------------------------- 6 · surface-charge trick
 (function(){
   const S={k:0,auto:false,quiet:0,els:[],W:0,H:0,mode:'torch'};
   const setK=k=>{S.k=clamp(k,0,1);$('c5-k').value=Math.round(S.k*100);$('c5-kv').textContent=Math.round(S.k*100)+'%';};
