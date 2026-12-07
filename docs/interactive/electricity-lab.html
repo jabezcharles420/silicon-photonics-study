@@ -130,7 +130,7 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
     <tr><td>Brake fully on: you push hard, nothing moves</td><td>Switch open: full voltage, zero current</td></tr>
     <tr><td>Your legs get tired, the brake gets hot</td><td>The wire / bulb filament gets hot</td></tr>
   </table>
-  <p class="real">Real numbers: electrons in copper zig-zag at about 1,600 km/s all the time (even with no battery, and even if the metal were cooled to absolute zero; this motion is quantum, not mainly heat). The battery adds an average crawl of only about 0.07 mm/s per amp in a 1 mm² wire, roughly 20 billion times slower than the zig-zag. The animation makes the crawl hugely bigger so you can see it. Ohm's rule: current = voltage ÷ resistance.</p>
+  <p class="real">Real numbers: electrons in copper zig-zag at about 1,600 km/s all the time (even with no battery, and even if the metal were cooled to absolute zero; this motion is quantum, not mainly heat). The battery adds an average crawl of only about 0.07 mm/s per amp in a 1 mm² wire, roughly 20 billion times slower than the zig-zag. The animation makes the crawl hugely bigger so you can see it. Every zig-zag is an acceleration, so it makes a kink; these random kinks don't cancel, and that's the faint infrared glow of any warm wire (chapter 5). Ohm's rule: current = voltage ÷ resistance.</p>
 </section>
 
 <!-- ============ 2. INSTANT BULB ============ -->
@@ -155,7 +155,7 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
 <!-- ============ 3. PLASTIC & ENERGY ============ -->
 <section class="ch" data-title="3 · Where energy travels">
   <h2>3. Energy travels in the space around the wires (and yes, the plastic feels it)</h2>
-  <p class="lead">The battery puts a little extra charge on the surface of the + wire and a little missing charge on the − wire. Hairs stretch across the gap between them. The moving electrons make magnetic swirls around each wire. Where the stretched hairs and the swirls cross, energy flows, and it flows <b>through the space between and around the wires</b>, into the bulb.</p>
+  <p class="lead">The battery puts a little extra charge on the surface of the + wire and a little missing charge on the − wire. Hairs stretch across the gap between them. Seen from the room (where the wires are still), the drifting electrons give each wire a magnetic swirl. The electric pushes of the wire's electrons and protons cancel, so the swirl is the leftover you notice. Where the stretched hairs and the swirls cross, energy flows, and it flows <b>through the space between and around the wires</b>, into the bulb.</p>
   <div class="controls">
     <div class="seg" id="c3-pl"><button data-v="1" class="on">Plastic on</button><button data-v="0">Bare wires</button></div>
     <button class="btn on-t" id="c3-e">Hairs (electric)</button><button class="btn on-t" id="c3-b">Swirls (magnetic)</button><button class="btn on-t" id="c3-s">Energy flow</button>
@@ -191,7 +191,7 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
   <div class="say" id="c4-say"></div>
   <h3>Three reasons almost nothing leaves a mains cable</h3>
   <ul class="notice">
-    <li><b>Tiny kink.</b> A kink's steepness depends on how fast the ball is moving sideways compared with light. At 50 Hz the electrons wiggle about 0.3 µm at about 0.1 mm/s: roughly a ten-trillionth of light speed. The kink is real but absurdly gentle.</li>
+    <li><b>Tiny kink.</b> How strong a kink is depends on how hard the ball accelerates (the energy it carries grows as acceleration²). At 50 Hz the electrons wiggle about 0.3 µm, reaching only about 0.1 mm/s, and their biggest acceleration is about 0.02 m/s², around 400 times gentler than gravity. The kink is real but absurdly gentle.</li>
     <li><b>Opposite partner.</b> Every live wire has a neutral wire a few mm away carrying the opposite current. Their kinks are equal and opposite, so far away they cancel almost perfectly. Try the "pair" button.</li>
     <li><b>Wave far too long.</b> One 50 Hz wave is 6,000 km long. A good antenna is about half a wave long; your wiring is a millionth of that.</li>
   </ul>
@@ -313,7 +313,7 @@ td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
     <tr><td>AC energy arrows got brighter as |sin|</td><td>Power goes as sin² (push × flow, both following sin). Fixed in chapter 7.</td></tr>
     <tr><td>"Radiated power ∝ f⁴" stated for everything</td><td>Depends on the shape: for a fixed current, a short single wire goes as f², a small loop as f⁴. Both mean "rises steeply with frequency".</td></tr>
     <tr><td>This page's first version: "ball slides steadily = electric current, magnetism", with purple swirls drawn round one ball</td><td>Over-simplified. One steadily moving ball's magnetic field exists only for observers it moves past (try "ride along" in chapter 0). Circuit current is billions of balls drifting together in a neutral wire. Fixed in chapter 0.</td></tr>
-    <tr><td>This page's first version: real electrons drawn as if steady currents had no kinks</td><td>Every accelerating electron makes kinks, in DC and AC alike. In steady currents they cancel; in AC they're tiny; thermal ones add up as infrared glow. New chapter 5.</td></tr>
+    <tr><td>This page's first version: never explained why steady currents show no kinks, even though their electrons accelerate</td><td>Every accelerating electron makes kinks, in DC and AC alike. In steady currents they cancel; in AC they're tiny; thermal ones add up as infrared glow. New chapter 5.</td></tr>
     <tr><td>"Electricity and light are different things"</td><td>Same field: attached part vs kink part. Which one dominates is a matter of degree (size of acceleration, cancellation, wire size vs wavelength). Chapters 0, 4, 5.</td></tr>
     <tr><td>Corner-steering timings "0.5 ns, 2 ns"</td><td>Made up. The settling time is roughly how long light takes to cross the circuit.</td></tr>
   </table>
